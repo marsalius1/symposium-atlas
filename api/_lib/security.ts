@@ -367,6 +367,7 @@ function sanitizeVisual(raw: Partial<VisualSpec> | undefined, fallbackDesc: stri
           values: Array.isArray(raw.params.values)
             ? raw.params.values.slice(0, 5).map((n) => Math.max(0, Math.min(10000, Number(n) || 0)))
             : undefined,
+          unit: raw.params.unit ? String(raw.params.unit).slice(0, 12) : undefined,
           caption: raw.params.caption ? String(raw.params.caption).slice(0, 140) : undefined,
         }
       : undefined,

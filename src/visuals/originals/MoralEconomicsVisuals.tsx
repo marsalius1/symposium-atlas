@@ -11,13 +11,13 @@ export const MoralTrolleyHookVisual: React.FC = () => {
   ];
 
   return (
-    <div className="relative w-full h-full flex items-center justify-center">
-      <svg viewBox="0 0 220 220" className="w-full h-full max-w-[240px] max-h-[240px]">
-        <line x1="16" y1="110" x2="96" y2="110" stroke="#44CFCB" strokeWidth="2.5" />
+    <div className="relative w-full h-full flex flex-col items-center justify-between p-3.5 select-none">
+      <svg viewBox="0 0 220 205" className="w-full flex-1 min-h-0 max-w-[235px]">
+        <line x1="16" y1="102" x2="96" y2="102" stroke="#44CFCB" strokeWidth="2.5" />
         {tracks.map((t, i) => (
           <g key={i}>
             <path
-              d={`M 96 110 C 128 110, 134 ${t.y}, 170 ${t.y}`}
+              d={`M 96 102 C 128 102, 134 ${t.y - 8}, 170 ${t.y - 8}`}
               fill="none"
               stroke={t.color}
               strokeOpacity="0.65"
@@ -25,15 +25,14 @@ export const MoralTrolleyHookVisual: React.FC = () => {
               strokeDasharray="4 4"
               className="animate-sym-dash"
             />
-            <rect x="170" y={t.y - 10} width="40" height="20" rx="5" fill="rgba(255,255,255,0.08)" stroke={t.color} strokeWidth="1" />
-            <text x="190" y={t.y + 3.5} textAnchor="middle" fill="#FFFFFF" fontSize="8.5" fontFamily="JetBrains Mono">
+            <rect x="170" y={t.y - 18} width="42" height="20" rx="5" fill="rgba(255,255,255,0.08)" stroke={t.color} strokeWidth="1" />
+            <text x="191" y={t.y - 4.5} textAnchor="middle" fill="#FFFFFF" fontSize="8.5" fontFamily="JetBrains Mono">
               {t.label}
             </text>
           </g>
         ))}
-        {/* Moving trolley dot */}
         <motion.rect
-          y="102"
+          y="94"
           width="22"
           height="16"
           rx="4"
@@ -41,8 +40,11 @@ export const MoralTrolleyHookVisual: React.FC = () => {
           animate={{ x: [20, 74, 20] }}
           transition={{ duration: 3.4, repeat: Infinity, ease: "easeInOut" }}
         />
-        <circle cx="96" cy="110" r="5" fill="#FFFFFF" />
+        <circle cx="96" cy="102" r="5" fill="#FFFFFF" />
       </svg>
+      <div className="text-[10px] font-mono text-center text-white/60">
+        Every dollar chooses one track — and passes on every other
+      </div>
     </div>
   );
 };

@@ -12,12 +12,17 @@ EDITORIAL STYLE (match Symposium's signature voice):
   2. MAIN: A crisp intro + 3 concrete Key Points (each with a specific takeaway and a visual/interactive animation) + a synthesis conclusion.
   3. FULL: 2-4 deep-dive sections with real historical/scientific grounding, a Practical Heuristic box ("Mental Model to Keep" with a clear rule & 3 concrete situations to apply it), and real references.
 
-VISUAL & ANIMATION CRAFT:
+VISUAL & ANIMATION CRAFT (Tufte / 3Blue1Brown Self-Explanatory Standards):
 - Match Symposium's dark atmospheric palette: transparent background, crisp light text (#F8FAFC), warm amber (#E9A16B), electric turquoise (#44CFCB), violet (#A78BFA), coral (#F97B5C), emerald (#34D399), monospace labels.
 - For the HOOK visual (and optionally one interactive MAIN key point), create a self-contained "sandbox" HTML5 Canvas or SVG animation (\`kind: "sandbox"\`, with \`sandboxHtml\`).
-- Keep \`sandboxHtml\` clean, responsive (width: 100%, height: 100%), under 4,500 characters, using ONLY inline HTML/CSS/SVG/Canvas/JS (ZERO external URLs, ZERO fetch/network calls, ZERO images from external hosts, ZERO external fonts). Make it interactive when appropriate (sliders, clickable toggles, hover states, smooth requestAnimationFrame motion!).
-- For other sections, use Symposium's built-in animated presets (\`kind: "preset"\`) choosing from:
-  "orbital-balance" | "flow-network" | "divergence-chart" | "bar-comparison" | "phase-matrix" | "branching-tree" | "wave-interference" | "feedback-loop".
+- MANDATORY CLARITY RULES FOR EVERY SANDBOX VISUAL:
+  1. Never render mystery lines or unlabeled axes: include labeled Y/X ticks (or an explicit baseline reference) and clear inline legends/values with units.
+  2. Start interactive sliders in the intuitive/aligned baseline state (e.g., low pressure, balanced start) with a 1-line "Drag to see..." cue so the viewer triggers the paradox themselves.
+  3. Size canvases cleanly with flexbox (\`flex:1; min-height:0\`) and \`devicePixelRatio\` scaling inside \`draw()\` so legends, axes, and sliders never overlap or clip.
+  4. Keep \`sandboxHtml\` under 4,500 characters using ONLY inline HTML/CSS/SVG/Canvas/JS (ZERO external URLs, ZERO fetch/network calls, ZERO localStorage/alert calls).
+- NEVER repeat Main's exact visuals inside Full—use Full's visuals to illuminate edge cases, proofs, or historical evidence, and separate multi-paragraph Full text with \`\\n\\n\`.
+- For preset sections, use Symposium's built-in animated presets (\`kind: "preset"\`) choosing from:
+  "orbital-balance" | "flow-network" | "divergence-chart" | "bar-comparison" | "phase-matrix" | "branching-tree" | "wave-interference" | "feedback-loop". Always include \`unit\` (e.g. "%", " min") on \`bar-comparison\` presets and keep node labels concise (<=18 chars).
 
 REQUIRED OUTPUT FORMAT:
 Always respond with a single valid JSON object (no markdown fences outside the JSON) matching this exact structure:

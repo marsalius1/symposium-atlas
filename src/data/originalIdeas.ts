@@ -397,6 +397,15 @@ export const originalIdeas: SymposiumIdea[] = [
           },
         },
       ],
+      practicalHeuristic: {
+        title: "The Perspective-Invariant Check",
+        rule: "Whenever an intuition feels absolute—'now', 'normal', or 'obvious'—ask what changes when you shift your frame of reference, and separate what is physically invariant from what is observer-dependent.",
+        whenToUse: [
+          "Spotting hidden frame-of-reference assumptions in heated disagreements",
+          "Distinguishing felt urgency from objective long-term consequence",
+          "Reasoning cleanly about distributed clocks, relativity, and perception",
+        ],
+      },
       references: [
         {
           text: "Rovelli, C. (2018). The Order of Time.",

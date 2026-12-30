@@ -75,16 +75,19 @@ export const BlockUniverseInteractive: React.FC = () => {
   const [velocity, setVelocity] = useState(0); // -0.6 to +0.6 c
   const tilt = velocity * 34;
 
-  // Event A at left (x=70), Event B at right (x=230), both at y=90 in rest frame
-  const sliceYAtA = 90 - tilt;
-  const sliceYAtB = 90 + tilt;
+  // Event A at left (x=80), Event B at right (x=220), both at y=85 in rest frame.
+  // Lorentz transform t' = γ(t - vx/c²): with TIME ↑ (smaller y = later),
+  // moving right (v > 0) tilts the 'NOW' plane UP to the right: y_A = 85 + tilt, y_B = 85 - tilt,
+  // so Event B sits in the past (below NOW) and happens BEFORE Event A!
+  const sliceYAtA = 85 + tilt;
+  const sliceYAtB = 85 - tilt;
 
   const orderLabel =
     Math.abs(velocity) < 0.06
       ? "A and B happen SIMULTANEOUSLY"
       : velocity > 0
-      ? "A happens BEFORE B (in your frame)"
-      : "B happens BEFORE A (in your frame)";
+      ? "B happens BEFORE A (in your frame)"
+      : "A happens BEFORE B (in your frame)";
 
   return (
     <div className="w-full h-full flex flex-col justify-between p-4 select-none">
@@ -95,9 +98,16 @@ export const BlockUniverseInteractive: React.FC = () => {
       <svg viewBox="0 0 300 165" className="w-full flex-1">
         {/* 4D Block wireframe */}
         <polygon points="35,28 265,28 265,142 35,142" fill="rgba(68,207,203,0.06)" stroke="rgba(68,207,203,0.35)" strokeWidth="1" />
-        <line x1="35" y1="85" x2="265" y2="85" stroke="rgba(255,255,255,0.12)" strokeDasharray="3 4" />
+        <line x1="35" y1="85" x2="265" y2="85" stroke="rgba(255,255,255,0.14)" strokeDasharray="3 4" />
 
-        {/* Tilted 'NOW' plane */}
+        {/* Tilted 'NOW' plane centered cleanly on y=85 */}
+        <motion.polygon
+          animate={{
+            points: `40,${sliceYAtA - 6} 260,${sliceYAtB - 6} 260,${sliceYAtB + 6} 40,${sliceYAtA + 6}`,
+          }}
+          transition={{ type: "spring", stiffness: 220, damping: 24 }}
+          fill="rgba(233,161,107,0.16)"
+        />
         <motion.line
           x1="40"
           x2="260"
@@ -105,13 +115,6 @@ export const BlockUniverseInteractive: React.FC = () => {
           transition={{ type: "spring", stiffness: 220, damping: 24 }}
           stroke="#E9A16B"
           strokeWidth="2.5"
-        />
-        <motion.polygon
-          animate={{
-            points: `40,${sliceYAtA} 260,${sliceYAtB} 260,${sliceYAtB + 14} 40,${sliceYAtA + 14}`,
-          }}
-          transition={{ type: "spring", stiffness: 220, damping: 24 }}
-          fill="rgba(233,161,107,0.15)"
         />
 
         {/* Event A & Event B fixed in spacetime */}

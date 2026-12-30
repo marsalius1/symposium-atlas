@@ -9,6 +9,7 @@ interface ResponsesDrawerProps {
   ideaTitle: string;
   responses: ResponseItem[];
   initialQuote?: string;
+  onClearQuote?: () => void;
   onAddResponse: (resp: ResponseItem) => void;
 }
 
@@ -18,6 +19,7 @@ export const ResponsesDrawer: React.FC<ResponsesDrawerProps> = ({
   ideaTitle,
   responses,
   initialQuote,
+  onClearQuote,
   onAddResponse,
 }) => {
   const [author, setAuthor] = useState("");
@@ -40,6 +42,7 @@ export const ResponsesDrawer: React.FC<ResponsesDrawerProps> = ({
     onAddResponse(item);
     setText("");
     setCitationText("");
+    onClearQuote?.();
   };
 
   return (
@@ -72,7 +75,7 @@ export const ResponsesDrawer: React.FC<ResponsesDrawerProps> = ({
               </div>
               <button
                 onClick={onClose}
-                className="p-2 rounded-full bg-white/8 hover:bg-white/15 text-white/75"
+                className="p-2 rounded-full bg-white/[0.08] hover:bg-white/15 text-white/80"
                 aria-label="Close discussion"
               >
                 <X className="w-4 h-4" />
@@ -81,7 +84,7 @@ export const ResponsesDrawer: React.FC<ResponsesDrawerProps> = ({
 
             <div className="flex-1 overflow-y-auto p-5 space-y-4">
               {responses.length === 0 ? (
-                <p className="text-sm text-white/50 text-center py-8">
+                <p className="text-sm text-white/55 text-center py-8">
                   No responses yet. Challenge an assumption or share an example below.
                 </p>
               ) : (
@@ -116,7 +119,7 @@ export const ResponsesDrawer: React.FC<ResponsesDrawerProps> = ({
                           className={`inline-flex items-center gap-1 text-xs font-mono px-2 py-1 rounded-full border transition-colors ${
                             voted
                               ? "bg-symposium-teal/20 border-symposium-teal text-symposium-teal"
-                              : "bg-white/5 border-white/10 text-white/60 hover:text-white"
+                              : "bg-white/5 border-white/10 text-white/65 hover:text-white"
                           }`}
                         >
                           <ThumbsUp className="w-3 h-3" />
@@ -147,11 +150,21 @@ export const ResponsesDrawer: React.FC<ResponsesDrawerProps> = ({
 
             <form
               onSubmit={handleSubmit}
-              className="p-4 border-t border-white/10 space-y-2.5 bg-symposium-obsidian/60"
+              className="p-4 border-t border-white/10 space-y-2.5 bg-symposium-obsidian/65"
             >
               {initialQuote && (
-                <div className="text-[11px] italic text-symposium-teal bg-symposium-teal/10 border border-symposium-teal/30 rounded-lg px-3 py-1.5 truncate">
-                  Quoting: &ldquo;{initialQuote}&rdquo;
+                <div className="flex items-center justify-between gap-2 text-[11px] italic text-symposium-teal bg-symposium-teal/10 border border-symposium-teal/30 rounded-lg px-3 py-1.5">
+                  <span className="truncate">Quoting: &ldquo;{initialQuote}&rdquo;</span>
+                  {onClearQuote && (
+                    <button
+                      type="button"
+                      onClick={onClearQuote}
+                      className="text-white/60 hover:text-white shrink-0"
+                      aria-label="Clear quote"
+                    >
+                      <X className="w-3.5 h-3.5" />
+                    </button>
+                  )}
                 </div>
               )}
               <div className="grid grid-cols-2 gap-2">
@@ -160,14 +173,14 @@ export const ResponsesDrawer: React.FC<ResponsesDrawerProps> = ({
                   placeholder="Your name (optional)"
                   value={author}
                   onChange={(e) => setAuthor(e.target.value)}
-                  className="px-3 py-2 rounded-lg bg-white/8 border border-white/10 text-xs text-white placeholder:text-white/40 focus:outline-none focus:border-symposium-teal"
+                  className="px-3 py-2 rounded-lg bg-white/[0.08] border border-white/10 text-xs text-white placeholder:text-white/40 focus:outline-none focus:border-symposium-teal"
                 />
                 <input
                   type="text"
                   placeholder="Citation (optional)"
                   value={citationText}
                   onChange={(e) => setCitationText(e.target.value)}
-                  className="px-3 py-2 rounded-lg bg-white/8 border border-white/10 text-xs text-white placeholder:text-white/40 focus:outline-none focus:border-symposium-teal"
+                  className="px-3 py-2 rounded-lg bg-white/[0.08] border border-white/10 text-xs text-white placeholder:text-white/40 focus:outline-none focus:border-symposium-teal"
                 />
               </div>
               <div className="flex gap-2">
@@ -176,7 +189,7 @@ export const ResponsesDrawer: React.FC<ResponsesDrawerProps> = ({
                   placeholder="Add a counterpoint, edge case, or real-world example..."
                   value={text}
                   onChange={(e) => setText(e.target.value)}
-                  className="flex-1 px-3 py-2 rounded-lg bg-white/8 border border-white/10 text-xs text-white placeholder:text-white/40 focus:outline-none focus:border-symposium-teal resize-none"
+                  className="flex-1 px-3 py-2 rounded-lg bg-white/[0.08] border border-white/10 text-xs text-white placeholder:text-white/40 focus:outline-none focus:border-symposium-teal resize-none"
                 />
                 <button
                   type="submit"

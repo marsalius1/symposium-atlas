@@ -32,6 +32,7 @@ export interface VisualSpec {
     secondaryAccent?: string;
     labels?: string[];
     values?: number[];
+    unit?: string;
     caption?: string;
   };
   /** Self-contained HTML/SVG/Canvas snippet rendered inside strict sandbox iframe when kind === "sandbox" */

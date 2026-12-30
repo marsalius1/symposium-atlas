@@ -25,92 +25,86 @@ export const newIdeas: SymposiumIdea[] = [
         kind: "builtin",
         visualId: "ergodicity-hook",
         description:
-          "Live multi-universe simulation showing the ensemble average soaring upward while individual timelines decay toward zero.",
+          "Labeled log-scale simulation of 56 parallel lives showing one lucky outlier pulling the group average upward while the typical player sinks toward zero.",
       },
     },
     main: {
       intro:
-        "Standard finance and hustle advice obsess over expected value: 0.5 × 1.5 + 0.5 × 0.6 = 1.05 (+5% per round). Yet if you actually play one round after another, one head and one tail leave you with 1.5 × 0.6 = 0.90 — a 10% loss every two flips.",
+        "Textbook math says this coin is a goldmine: 0.5 × 1.50 + 0.5 × 0.60 = 1.05 (+5% expected return per flip). Yet for one person playing sequentially, 1 Head and 1 Tail leave $100 × 1.50 × 0.60 = $90—a 10% loss every two flips.",
       keyPoints: [
         {
           id: "kelly-interactive",
-          title: "The Cure: Size Your Exposure (Drag the Kelly Slider)",
-          text: "Start at 100% stake below and watch nearly every universe plunge. Now slide down to 25% — the exact Kelly Optimum for this game. Same coin, same odds, zero leverage: your median timeline suddenly flips from guaranteed decay (−5.1%/flip) to relentless compounding (+0.62%/flip).",
-          takeaway: "Even a winning game becomes a trap if you bet too large a slice of what you can't replace.",
+          title: "The Cure: Size Your Stake (200-Flip Live Lab)",
+          text: "At 100% stake below, nearly every timeline collapses toward pennies—watch the live 1-Head + 1-Tail formula at the top read $90 (−10%). Now click '25% Kelly ★' (keeping 75% safe each flip). The exact same 60 coin-flip histories suddenly flip from ruin to compounding wealth ($346 median!).",
+          takeaway: "Even a winning game becomes a trap if you stake too large a slice of wealth you can't respawn.",
           visual: {
             kind: "builtin",
             visualId: "ergodicity-kelly",
-            description: "Interactive 60-universe Kelly Criterion simulator on the +50% / -40% coin flip.",
+            description: "Interactive 200-flip, 60-universe Kelly Criterion lab with labeled log Y-axis and live 1H+1T arithmetic.",
             interactive: true,
           },
         },
         {
           id: "ensemble-vs-time",
-          title: "Ensemble Averages vs. Time Averages",
-          text: "A system is 'ergodic' only when averaging across 10,000 people at once equals averaging one person over 10,000 days. Wealth, health, and reputation are multiplicative—not ergodic. One freak winner who flips 45 heads pulls the ensemble mean into orbit while 99% of actual players quietly vanish.",
-          takeaway: "Whenever someone pitches an 'average return,' ask whether it is an average across people or across time.",
+          title: "Why Group Averages Lie: The 2-Flip Proof",
+          text: "Look at all 4 equally likely outcomes after just 2 flips: one lucky person (HH) hits $225, pulling the 4-person group average up to $110.25 (+10.3%)—yet 3 out of 4 players actually lost money! Toggle to '100 Flips' to see how rare 1-in-25,000 outliers (70+ heads = $46.9M+) pull the mean to $13,150 while 86% lose money and the median player holds $0.52.",
+          takeaway: "Whenever someone pitches an 'average return,' ask whether it is averaged across people or across time.",
           visual: {
-            kind: "preset",
-            preset: "bar-comparison",
-            params: {
-              title: "AFTER 100 FLIPS OF $100 (FULL STAKE)",
-              labels: ["Ensemble Mean", "Top 1% Freak", "Median Player"],
-              values: [95, 100, 3],
-              accent: "#E9A16B",
-              secondaryAccent: "#F97B5C",
-              caption: "Ensemble mean = $13,150 • Median player = $0.51",
-            },
-            description: "Stark contrast between ensemble average ($13,150) and median timeline ($0.51).",
+            kind: "builtin",
+            visualId: "ergodicity-universes",
+            description: "Interactive 2-flip 4-universe tree proof with toggle to 100-flip honest log-scale comparison.",
+            interactive: true,
           },
         },
         {
           id: "absorbing-barriers",
           title: "Absorbing Barriers Kill Expected Value",
-          text: "Russian Roulette pays millions for a 5-in-6 chance of winning—massively positive expected value across 6 players. Played sequentially by one person, the time average is certain death. Any choice with an absorbing barrier (margin call, jail, fatal risk, permanent trust collapse) cannot be evaluated by expected value.",
-          takeaway: "One zero anywhere in a multiplicative chain turns every prior and future triumph into zero.",
+          text: "Russian Roulette pays millions for a 5-in-6 chance of winning—huge expected value across 6 players. Played sequentially by one person, the time average is certain death. Any choice with an absorbing barrier (margin call, fatal risk, total trust collapse) cannot be judged by expected value.",
+          takeaway: "One zero anywhere in a multiplicative chain turns every prior and future win into zero.",
           visual: {
             kind: "builtin",
             visualId: "ergodicity-barrier",
-            description: "Multiplicative trajectory hitting a zero absorbing barrier versus survival-sized compounding.",
+            description: "Annotated comparison of an all-in path hitting the $0 ruin floor versus survival-sized compounding.",
           },
         },
       ],
       conclusion:
-        "What looks like irrational cowardice in textbook economics—buying insurance, refusing leverage, diversifying, keeping cash buffers—is actually optimal mathematics once you remember you only live one timeline.",
+        "What looks like 'irrational caution' in classical textbooks—buying insurance, avoiding leverage, diversifying, keeping cash buffers—is actually optimal mathematics once you remember you only live one timeline.",
     },
     full: {
       sections: [
         {
           id: "peters-breakthrough",
-          title: "Why Economics Missed Time for 300 Years",
+          title: "Additive vs. Multiplicative: Why Economics Missed Time",
           content:
-            "Physicist Ole Peters showed that classical economics patched the St. Petersburg paradox by inventing subjective 'utility curves'—pretending humans simply dislike risk psychologically. In reality, you don't need psychology at all: once wealth compounds multiplicatively, maximizing your long-run time-average growth rate AUTOMATICALLY produces risk aversion and exact Kelly sizing.",
+            "Physicist Ole Peters showed that for 300 years economics patched paradoxes by inventing subjective 'utility curves'—assuming humans simply dislike risk emotionally.\n\nToggle between Additive (+$50/−$40) and Multiplicative (+50%/−40%) on the left. In an additive game, group average and personal timeline match (it is ergodic). Once wealth compounds multiplicatively, maximizing your long-run personal growth rate AUTOMATICALLY produces caution and Kelly sizing—no psychology required.",
           quote:
             "Averages over ensembles of systems do not reflect the experience of an individual system over time unless the system is ergodic—and wealth is not ergodic.",
           quoteAuthor: "Ole Peters, Nature Physics (2019)",
           visual: {
             kind: "builtin",
-            visualId: "ergodicity-kelly",
-            description: "Interactive Kelly sizing lab showing where time-average growth peaks at 25%.",
+            visualId: "ergodicity-additive-vs-mult",
+            description: "Interactive comparison between an ergodic additive game and a non-ergodic multiplicative game.",
             interactive: true,
           },
         },
         {
           id: "leverage-cliff",
-          title: "The Hidden Cliff: Why 2× Kelly Has Zero Growth",
+          title: "The Hidden Cliff: Why 2× Kelly Gives Zero Growth",
           content:
-            "In our +50% / −40% coin flip, the optimal stake is f* = 25%. Bet 50% (double Kelly) and your median growth drops to literally 0%—all the volatility, zero compounding. Bet above 50% and your expected value keeps rising while your actual fortune shrinks toward zero. That is why leveraged ETFs and over-leveraged hedge funds routinely blow up even when their market thesis is right.",
+            "Drag the scrubber along the Kelly Growth Parabola on the left. For our +50% / −40% coin, growth peaks at exactly 25% stake (+0.62%/flip).\n\nNotice the dramatic asymmetry: betting Half-Kelly (12.5%) keeps 75% of the peak growth rate while cutting volatility in half. Betting Double-Kelly (50%) drops your median growth to literally 0.00%—all the whiplash, zero compounding! Past 50%, expected value keeps climbing while your actual wealth decays toward zero.",
           visual: {
             kind: "builtin",
-            visualId: "ergodicity-barrier",
-            description: "Absorbing barrier and over-betting collapse diagram.",
+            visualId: "ergodicity-parabola",
+            description: "Interactive Kelly growth rate parabola plotting stake fraction (0-100%) against typical growth per flip.",
+            interactive: true,
           },
         },
         {
           id: "life-applications",
           title: "Where This Changes Real Decisions",
           content:
-            "1) Career & Startups: Joining a lottery-ticket venture works if you can play 10 uncorrelated rounds (pooling via diversification or low burn); betting your entire solvency on one roll violates ergodicity. 2) Investing: Halving your optimal Kelly stake ('Half-Kelly') keeps 75% of the long-term growth rate while slashing drawdowns in half. 3) Advice from Survivors: Billionaires who went all-in are the 1-in-1,000 branch pulling up the ensemble mean—copying their bet size without their backup pool is a classic non-ergodic error.",
+            "Career & Startups: Joining a lottery-ticket venture works when you can run multiple uncorrelated rounds (low burn, transferable skills, diversification). Betting your entire solvency on one roll violates ergodicity.\n\nInvesting: Using Half-Kelly captures three-quarters of optimal compounding with far smaller drawdowns—and explains why leveraged funds blow up even when their long-term thesis is right.\n\nSurvivor Advice: Billionaires who went all-in are the 1-in-1,000 branch pulling up the group average. Copying their bet size without their safety net is a textbook non-ergodic error.",
           visual: {
             kind: "preset",
             preset: "feedback-loop",
@@ -119,7 +113,7 @@ export const newIdeas: SymposiumIdea[] = [
               labels: ["Avoid Ruin", "Size ≤ Half-Kelly", "Repeat N Times"],
               accent: "#34D399",
               secondaryAccent: "#44CFCB",
-              caption: "Survival is the prerequisite to compounding",
+              caption: "Survival is the strict prerequisite to compounding",
             },
             description: "Feedback loop illustrating survival-first multiplicative compounding.",
           },
@@ -153,10 +147,141 @@ export const newIdeas: SymposiumIdea[] = [
       {
         id: "r-erg-1",
         author: "Marcus V.",
-        text: "Dragging that Kelly slider from 100% down to 25% and watching the exact same coin flips turn from crimson wipeout to steady green wealth was an instant 'oh!!' moment. Best intuition pump for position sizing I've ever seen.",
+        text: "Seeing the 2-flip tree (3 of 4 players losing while the average is +10.3%) followed by dragging the 200-flip Kelly slider down to 25% made position sizing click permanently.",
         citations: [],
         dateCreated: "2026-12-28",
         votes: 34,
+      },
+    ],
+  },
+  {
+    id: "schelling-tipping-point",
+    slug: "schellings-tipping-point-of-tolerance",
+    title: "The Tipping Point of Tolerance",
+    subtitle: "How mild, neighborly preferences spontaneously fracture a diverse city into extreme segregation.",
+    creator: "Symposium Editorial",
+    creatorRole: "Complexity & Emergence",
+    dateCreated: "2026-12-30",
+    complexity: 6,
+    discipline: "Complex Systems",
+    accentColor: "#E9A16B",
+    secondaryColor: "#44CFCB",
+    badge: "New Heuristic",
+    readMinutes: 5,
+    hook: {
+      headline:
+        "Imagine a city where nobody is prejudiced—everyone happily lives in a diverse neighborhood as long as just 1 in 3 neighbors looks like them. Watch what happens anyway.",
+      quote:
+        "Extreme collective patterns do not require extreme individual motives. Small local nudges cascade into macro-level phase transitions.",
+      promptHint: "Hover any tile and compare 25% vs 35% preference on the exact same mixed city",
+      visual: {
+        kind: "builtin",
+        visualId: "schelling-hook",
+        description:
+          "Animated 10×10 Schelling city starting randomly mixed (50%) and crystallizing into ~80% enclaves under a mild 36% same-group rule.",
+      },
+    },
+    main: {
+      intro:
+        "In 1971, Nobel laureate Thomas Schelling placed pennies and dimes on a checkerboard and uncovered a disturbing mathematical law: when even a few residents move to avoid feeling isolated, their exit tips their neighbors over the edge too.",
+      keyPoints: [
+        {
+          id: "schelling-lab",
+          title: "Watch the 33% Tipping Cliff Live (Hover Any Tile)",
+          text: "Every dark dot marks an unhappy resident whose matching neighbors fell below the rule. Click '25% Mixed'—the city settles happily mixed (~54% same-group). Now click '35% Cliff ★' (starting from the exact same mixed city!): everyone STILL happily accepts 65% different neighbors, yet chain-reaction moves lock the city into ~80% enclaves.",
+          takeaway: "Use 'Step 1' to watch a single resident's departure flip their neighbors from happy to unhappy.",
+          visual: {
+            kind: "builtin",
+            visualId: "schelling-lab",
+            description: "Interactive 12×12 Schelling city with tile hover inspector, Step 1 domino control, and deterministic reset.",
+            interactive: true,
+          },
+        },
+        {
+          id: "motive-fallacy",
+          title: "Why Intent ≠ Outcome: The Phase-Transition S-Curve",
+          text: "Scrub the slider below across the shaded 30%–38% cliff. Notice the dashed 'If outcome = intent' line versus the steep coral reality curve: a tiny 10-point nudge in personal comfort (25% → 35%) triggers a nearly 30-point leap in citywide segregation (54% → 81%).",
+          takeaway: "Never assume a dramatically polarized group outcome requires dramatically hostile individuals.",
+          visual: {
+            kind: "builtin",
+            visualId: "schelling-phase-curve",
+            description: "Interactive phase-transition S-curve plotting Individual Preference (0-60%) against Final Same-Group Neighbors (50-100%).",
+            interactive: true,
+          },
+        },
+        {
+          id: "echo-chambers",
+          title: "Why Algorithmic Feeds Hit the Cliff in Hours",
+          text: "The exact same 35% comfort rule runs at wildly different speeds depending on switching friction. Moving houses takes years, slowing urban sorting. Online, 'moving' costs a single thumb swipe—and recommendation engines relocate you automatically, locking echo chambers in hours.",
+          takeaway: "Lower switching friction accelerates Schelling sorting from decades down to minutes.",
+          visual: {
+            kind: "builtin",
+            visualId: "schelling-friction",
+            description: "Three-lane comparison of switching friction vs time to form isolated clusters.",
+          },
+        },
+      ],
+      conclusion:
+        "Good intentions alone cannot preserve a diverse community, workplace, or news feed. Because mild comfort-seeking cascades nonlinearly into separation, staying mixed requires an active, small preference for variety.",
+    },
+    full: {
+      sections: [
+        {
+          id: "micromotives",
+          title: "Zoom In: How One Neighbor Leaving Triggers a Domino Chain",
+          content:
+            "Why does a 35% rule snowball all the way to 80%? Test it directly on the 3×3 block on the left.\n\nAt the start, YOU (center Amber tile) have 3 Amber and 4 Teal neighbors (3/7 = 43% ≥ 35%)—you are completely happy living as a minority! Click 'Simulate 1 Exit →' to remove just ONE Amber neighbor. Your share drops to 2/6 (33% < 35%). Now YOU leave—which drops the remaining Amber neighbors below 35% too.",
+          quote:
+            "People get separated along many lines and in many ways. There is segregation by sex, age, income, language, religion, color, taste, and the accidents of historical location.",
+          quoteAuthor: "Thomas Schelling, Micromotives and Macrobehavior (1978)",
+          visual: {
+            kind: "builtin",
+            visualId: "schelling-domino",
+            description: "Interactive 3×3 neighborhood domino rule sandbox.",
+            interactive: true,
+          },
+        },
+        {
+          id: "anti-sorting",
+          title: "The Surprising Cure: A Mild Preference for Mix",
+          content:
+            "Follow-up research on Schelling's model uncovered an encouraging counter-force. Toggle 'Prefer Mix ON' in the live city on the left.\n\nResidents still want at least 35% similar neighbors, PLUS they also feel bored inside >72% homogenous bubbles. That modest taste for variety actively dissolves enclaves and stabilizes a vibrant, integrated city (~56% same-group).",
+          visual: {
+            kind: "builtin",
+            visualId: "schelling-diversity",
+            description: "Live anti-sorting experiment toggling a mild preference for mixed neighborhoods.",
+            interactive: true,
+          },
+        },
+      ],
+      practicalHeuristic: {
+        title: "The Emergent Diagnosis Check",
+        rule: "Before blaming a polarized or siloed group outcome on extreme malice, check whether mildly reasonable individual habits—amplified by low switching friction—produce the exact same cliff.",
+        whenToUse: [
+          "Auditing your own social and news feeds for silent echo-chamber drift",
+          "Diagnosing departmental silos inside growing teams",
+          "Analyzing social polarization without demonizing the people inside it",
+        ],
+      },
+      references: [
+        {
+          text: "Schelling, T. C. (1971). Dynamic Models of Segregation. Journal of Mathematical Sociology.",
+          url: "https://en.wikipedia.org/wiki/Schelling%27s_model_of_segregation",
+        },
+        {
+          text: "Schelling, T. C. (1978). Micromotives and Macrobehavior.",
+          url: "https://en.wikipedia.org/wiki/Micromotives_and_Macrobehavior",
+        },
+      ],
+    },
+    responses: [
+      {
+        id: "r-sch-1",
+        author: "Amina R.",
+        text: "The 3×3 domino demo plus comparing 25% vs 35% from the exact same starting city finally made the tipping cliff crystal clear!",
+        citations: [],
+        dateCreated: "2026-12-29",
+        votes: 22,
       },
     ],
   },
@@ -179,34 +304,34 @@ export const newIdeas: SymposiumIdea[] = [
         "Seoul demolished a major downtown highway—and traffic got faster. Adding a faster shortcut to a network can make every single commuter strictly worse off.",
       quote:
         "When every player optimizes greedily for themselves, giving the system more capacity can destroy the equilibrium.",
-      promptHint: "Build and demolish the 0-minute Express Bridge live in the simulator",
+      promptHint: "Trigger the selfish defection cascade from 40m temptation to 80m Nash gridlock",
       visual: {
         kind: "builtin",
         visualId: "braess-hook",
         description:
-          "Live particle-flow road network toggling an express shortcut and visibly slowing average commute from 65 min to 80 min.",
+          "Three-phase animated particle network stepping from 65m split to 40m bridge temptation to 80m Nash gridlock.",
       },
     },
     main: {
       intro:
-        "Intuition insists that more choices and faster roads can never hurt. Mathematician Dietrich Braess proved in 1968 that in congested networks without central coordination, a shiny new shortcut creates a Prisoner's Dilemma on asphalt.",
+        "Intuition insists that more roads can never hurt. Mathematician Dietrich Braess proved in 1968 that when narrow roads slow down with traffic (Cars ÷ 100 min) while wide highways stay fixed (45 min), a shiny 0-minute shortcut creates a Prisoner's Dilemma on asphalt.",
       keyPoints: [
         {
           id: "braess-playground",
-          title: "Try It Yourself: Build the 0-Minute Express Bridge",
-          text: "Click '+ Build 0-Min Bridge' below. Before the bridge, 4,000 drivers split 50/50 and finish in 65 minutes. Once the teleport bridge opens between A and B, every individual driver realizes crossing it saves time—so ALL 4,000 pile onto both narrow roads, jamming everyone to 80 minutes.",
-          takeaway: "At Nash Equilibrium, nobody can improve by switching back alone—only demolishing the bridge saves everyone.",
+          title: "Watch the Selfish Cascade (40 min Temptation → 80 min Trap)",
+          text: "Hit 'Watch Selfish Cascade' below. At 0% defection, the new shortcut takes just 20 + 0 + 20 = 40 min (beating 65 min by 25 min!). Of course drivers switch. Yet as every driver greedily switches, BOTH narrow roads jam to 40 min—trapping all 4,000 drivers at 80 min, where switching back alone costs 85 min!",
+          takeaway: "Only demolishing the bridge (click 'Demolish Bridge') breaks the Nash equilibrium and saves everyone 15 minutes.",
           visual: {
             kind: "builtin",
             visualId: "braess-lab",
-            description: "Interactive traffic network simulator with live Bridge and Selfish/Coordinated toggles.",
+            description: "Interactive Braess defection cascade simulator with road formulas, live car counts, and Best Move readout.",
             interactive: true,
           },
         },
         {
           id: "real-cities",
           title: "It Happens in Real Cities—and Real Sports",
-          text: "In 1990 New York closed 42nd Street for Earth Day expecting gridlock; traffic improved. In 2003 Seoul tore down the Cheonggyecheon elevated highway carrying 168,000 cars/day; citywide speeds rose. In basketball, analysts noticed the 'Ewing Theory': occasionally removing a ball-dominant shortcut forces fluid passing that raises team efficiency.",
+          text: "In 1990 New York closed 42nd Street for Earth Day expecting gridlock; traffic flowed faster. In 2003 Seoul tore down the Cheonggyecheon elevated highway carrying 168,000 cars/day; citywide speeds rose. In basketball, the 'Ewing Theory' observes how removing a ball-dominant shortcut can unlock better team offense.",
           takeaway: "Strategic friction and constraints often protect global throughput.",
           visual: {
             kind: "preset",
@@ -215,9 +340,10 @@ export const newIdeas: SymposiumIdea[] = [
               title: "COMMUTE TIME COMPARISON",
               labels: ["No Bridge (Optimum)", "Bridge + Coordinated", "Bridge + Selfish Nash"],
               values: [65, 65, 80],
+              unit: " min",
               accent: "#44CFCB",
-              secondaryAccent: "#F97B5C",
-              caption: "Price of Anarchy = 80 / 65 = 1.23× worse purely from selfish routing",
+              secondaryAccent: "#34D399",
+              caption: "Price of Anarchy = 80 / 65 = 1.23× slower purely from selfish routing",
             },
             description: "Bar comparison showing Nash equilibrium penalty when the shortcut opens.",
           },
@@ -225,7 +351,7 @@ export const newIdeas: SymposiumIdea[] = [
         {
           id: "digital-shortcuts",
           title: "Digital Braess Traps: Slack, Reply-All & Feeds",
-          text: "Braess's Paradox isn't just about cars. Making it zero-cost to ping any coworker at any second ('the 0-minute Slack bridge') is locally rational for each sender—yet globally floods everyone's narrow cognitive bottleneck, slowing the entire company down.",
+          text: "Braess's Paradox isn't just about cars. Making it zero-cost to ping any coworker at any second ('the 0-minute Slack bridge') is locally faster for each sender—yet globally floods everyone's narrow cognitive bottleneck, slowing the entire company down.",
           takeaway: "Before removing friction from a human system, check if you're opening a Braess shortcut.",
           visual: {
             kind: "preset",
@@ -242,30 +368,30 @@ export const newIdeas: SymposiumIdea[] = [
         },
       ],
       conclusion:
-        "More options aren't automatically liberating when agents share finite bottlenecks. Sometimes the highest-leverage engineering move isn't adding a lane—it's adding deliberate friction or closing a seductive shortcut.",
+        "More options aren't automatically liberating when agents share finite bottlenecks. Sometimes the highest-leverage engineering move isn't adding a lane—it's adding deliberate friction or pricing the bottleneck.",
     },
     full: {
       sections: [
         {
           id: "price-of-anarchy",
-          title: "The Price of Anarchy",
+          title: "Beating Anarchy Without Demolishing Concrete: Congestion Pricing",
           content:
-            "Computer scientists Elias Koutsoupias and Christos Papadimitriou generalized Braess's discovery into the 'Price of Anarchy': the ratio between the worst selfish Nash equilibrium and the coordinated social optimum. For linear traffic networks, Tim Roughgarden and Éva Tardos proved that selfish routing can waste up to 33% of total capacity—meaning building smarter incentives or congestion pricing often beats pouring concrete.",
+            "Computer scientists Elias Koutsoupias and Christos Papadimitriou generalized Braess's discovery into the 'Price of Anarchy'—the gap between selfish Nash equilibrium and the coordinated optimum.\n\nInstead of tearing down the bridge, drag the Congestion Toll slider on the left. Pricing the bridge at 25 min-equivalent forces selfish drivers to internalize the congestion they impose on others—melting the 80-minute jam straight back down to 65 minutes!",
           quote:
             "Adding capacity to a network where users independently choose their routes can, in some cases, reduce overall performance.",
           quoteAuthor: "Dietrich Braess (1968)",
           visual: {
             kind: "builtin",
-            visualId: "braess-lab",
-            description: "Interactive Braess equilibrium playground.",
+            visualId: "braess-toll-lab",
+            description: "Interactive Pigouvian congestion toll simulator melting the 80m Nash jam back to 65m.",
             interactive: true,
           },
         },
         {
           id: "mechanism-design",
-          title: "How to Escape a Braess Trap",
+          title: "Three Structural Exits From Any Braess Trap",
           content:
-            "There are only three structural exits from a Braess trap: (1) Remove or add friction to the shortcut (demolish the highway, disable instant notifications, add async batch windows); (2) Price the externality (congestion tolls that make each driver feel the delay they impose on others); or (3) Coordinate routing centrally.",
+            "Because no individual can fix a Braess trap by unilaterally acting nobly (switching alone makes YOUR commute 85 minutes!), moral lectures fail.\n\nOnly three structural exits work: (1) Remove or add friction to the shortcut (close the lane, batch Slack notifications); (2) Price the externality (congestion tolls, API rate limits); or (3) Coordinate routing centrally.",
           visual: {
             kind: "preset",
             preset: "orbital-balance",
@@ -304,160 +430,10 @@ export const newIdeas: SymposiumIdea[] = [
       {
         id: "r-br-1",
         author: "Devon S.",
-        text: "The Slack analogy hit hard. Being able to DM anyone instantly feels faster for me in the moment, while collectively reducing everyone's deep-work speed from 65 to 80 minutes.",
+        text: "Watching the selfish cascade slider show why shortcut = 40m beats 65m at first, then traps everyone at 80m vs 85m, made Nash equilibrium instantly click.",
         citations: [],
         dateCreated: "2026-12-29",
         votes: 19,
-      },
-    ],
-  },
-  {
-    id: "schelling-tipping-point",
-    slug: "schellings-tipping-point-of-tolerance",
-    title: "The Tipping Point of Tolerance",
-    subtitle: "How mild, neighborly preferences spontaneously fracture a diverse city into extreme segregation.",
-    creator: "Symposium Editorial",
-    creatorRole: "Complexity & Emergence",
-    dateCreated: "2026-12-30",
-    complexity: 6,
-    discipline: "Complex Systems",
-    accentColor: "#E9A16B",
-    secondaryColor: "#44CFCB",
-    badge: "New Heuristic",
-    readMinutes: 5,
-    hook: {
-      headline:
-        "Imagine a city where nobody is prejudiced—everyone happily lives in a diverse neighborhood as long as just 1 in 3 neighbors looks like them. Watch what happens anyway.",
-      quote:
-        "Extreme collective patterns do not require extreme individual motives. Small local nudges cascade into macro-level phase transitions.",
-      promptHint: "Drag the tolerance slider across the 33% cliff in the live cellular automaton",
-      visual: {
-        kind: "builtin",
-        visualId: "schelling-hook",
-        description:
-          "Live agent-based city simulation spontaneously separating into distinct amber and turquoise clusters at just 36% preference.",
-      },
-    },
-    main: {
-      intro:
-        "In 1971, Nobel laureate Thomas Schelling placed pennies and dimes on a checkerboard and discovered one of social science's most unsettling laws: macro-level behavior cannot be read straight off micro-level intentions.",
-      keyPoints: [
-        {
-          id: "schelling-lab",
-          title: "Watch the 33% Phase Transition Happen Live",
-          text: "Drag the slider below from 20% to 40%. At 25%, the city stays richly mixed. Cross just past 33%—where every resident is STILL thrilled to have two-thirds different neighbors—and a single move flips a neighbor's ratio, triggering a chain reaction that locks the city at ~80% segregation.",
-          takeaway: "Between 30% and 40%, the social fabric undergoes a sharp phase transition—just like water freezing into ice.",
-          visual: {
-            kind: "builtin",
-            visualId: "schelling-lab",
-            description: "Interactive 12×12 Schelling cellular automaton with live tolerance slider and segregation telemetry.",
-            interactive: true,
-          },
-        },
-        {
-          id: "motive-fallacy",
-          title: "The Fallacy of Reading Intent From Outcomes",
-          text: "When we see extreme polarization online, homogenous industries, or sorted neighborhoods, our brains assume the individuals inside must hold extreme tribal hostility. Schelling's model warns us: mild comfort-seeking plus easy exit is mathematically sufficient to generate extreme sorting.",
-          takeaway: "Never assume a dramatic aggregate pattern requires dramatic villains.",
-          visual: {
-            kind: "preset",
-            preset: "divergence-chart",
-            params: {
-              title: "INDIVIDUAL PREFERENCE VS. MACRO OUTCOME",
-              labels: ["Macro Segregation (%)", "Individual Preference (%)"],
-              accent: "#F97B5C",
-              secondaryAccent: "#44CFCB",
-              caption: "A 35% individual preference yields an ~80% segregated macro world",
-            },
-            description: "Divergence curve contrasting mild local preferences with extreme aggregate sorting.",
-          },
-        },
-        {
-          id: "echo-chambers",
-          title: "Why Algorithmic Feeds Accelerate Schelling Sorting",
-          text: "In physical cities, moving houses is expensive, slowing the cascade. Online, 'moving' costs one thumb swipe—and recommendation algorithms relocate you automatically the instant you pause on familiar views. Zero-friction sorting pushes virtual cities past the tipping point in hours.",
-          takeaway: "Diversity doesn't sustain itself passively—it takes a small, active preference for variety.",
-          visual: {
-            kind: "preset",
-            preset: "phase-matrix",
-            params: {
-              title: "FRICTION VS. SORTING SPEED",
-              labels: ["Physical Cities", "Workplaces", "Social Feeds"],
-              accent: "#E9A16B",
-              secondaryAccent: "#A78BFA",
-              caption: "Lower switching cost = faster convergence to isolated clusters",
-            },
-            description: "Matrix illustrating how low switching friction speeds up emergent clustering.",
-          },
-        },
-      ],
-      conclusion:
-        "Good intentions aren't enough to keep a community, team, or information diet diverse. Because neutral comfort-seeking cascades into separation, staying mixed requires actively seeking a tiny dose of constructive friction.",
-    },
-    full: {
-      sections: [
-        {
-          id: "micromotives",
-          title: "Micromotives and Macrobehavior",
-          content:
-            "Schelling noticed the exact same math explains why auditoriums fill from the back, why cliques form at parties, and why highway rubbernecking jams persist miles after the accident cleared. Whenever agents react sequentially to their local neighborhood, feedback amplifies tiny biases nonlinearly.",
-          quote:
-            "People get separated along many lines and in many ways. There is segregation by sex, age, income, language, religion, color, taste, and the accidents of historical location.",
-          quoteAuthor: "Thomas Schelling, Micromotives and Macrobehavior (1978)",
-          visual: {
-            kind: "builtin",
-            visualId: "schelling-lab",
-            description: "Interactive Schelling segregation simulator.",
-            interactive: true,
-          },
-        },
-        {
-          id: "anti-sorting",
-          title: "The Surprising Counter-Force: Preferring Mix",
-          content:
-            "Later extensions of Schelling's model discovered an encouraging twist: if even a modest fraction of residents actively *prefer* mixed neighborhoods (disliking 100% homogeneity as much as total isolation), the phase transition dissolves and stable, integrated clusters re-emerge.",
-          visual: {
-            kind: "preset",
-            preset: "orbital-balance",
-            params: {
-              title: "BREAKING THE ECHO CHAMBER",
-              labels: ["Curate Dissent", "Bridge Builders", "Shared Spaces"],
-              accent: "#44CFCB",
-              secondaryAccent: "#E9A16B",
-              caption: "Small proactive preferences for variety stabilize integrated systems",
-            },
-            description: "Three stabilizing levers that counter emergent sorting.",
-          },
-        },
-      ],
-      practicalHeuristic: {
-        title: "The Emergent Diagnosis Check",
-        rule: "Before blaming a broken group dynamic on malice, simulate whether mildly reasonable individual habits—repeated across everyone—would produce the exact same disaster.",
-        whenToUse: [
-          "Auditing your own news and social feeds for silent echo-chamber drift",
-          "Diagnosing tribal silos inside growing companies",
-          "Analyzing polarization without demonizing the people inside it",
-        ],
-      },
-      references: [
-        {
-          text: "Schelling, T. C. (1971). Dynamic Models of Segregation. Journal of Mathematical Sociology.",
-          url: "https://en.wikipedia.org/wiki/Schelling%27s_model_of_segregation",
-        },
-        {
-          text: "Schelling, T. C. (1978). Micromotives and Macrobehavior.",
-          url: "https://en.wikipedia.org/wiki/Micromotives_and_Macrobehavior",
-        },
-      ],
-    },
-    responses: [
-      {
-        id: "r-sch-1",
-        author: "Amina R.",
-        text: "Sliding from 25% to 35% and watching the whole board suddenly snap into separate islands gave me chills. Makes you rethink how quickly online communities self-sort without anyone trying.",
-        citations: [],
-        dateCreated: "2026-12-29",
-        votes: 22,
       },
     ],
   },
@@ -480,70 +456,63 @@ export const newIdeas: SymposiumIdea[] = [
         "How long should you keep looking before you commit—when every option you pass is gone forever? Mathematics reveals an exact tipping point: 36.8%.",
       quote:
         "Look too briefly and you settle blind; look too long and the best choice slips into the past. The magic ratio is 1/e—and for real life, there's an even better formula.",
-      promptHint: "Play the 12-apartment challenge live—then see why √N beats 37% in real life",
+      promptHint: "Play the blind mystery-scale apartment tour—then beat the 37% and √N bots",
       visual: {
         kind: "builtin",
         visualId: "stopping-hook",
         description:
-          "Animated sequential timeline showing the 36.8% calibration phase locking a benchmark before committing to the next peak.",
+          "Labeled sequential timeline showing first 37% setting benchmark=79 and leaping on #6 (95) to catch #1.",
       },
     },
     main: {
       intro:
-        "Apartments in a hot city, hiring candidates, parking spaces, co-founders, dating—life constantly traps us in irreversible queues where you only learn what 'good' looks like by passing options you can't get back.",
+        "Apartments in a hot city, hiring candidates, parking spots, dating—life constantly traps us in irreversible queues on an unknown scale where you only learn what 'good' looks like by passing options you can't get back.",
       keyPoints: [
         {
           id: "stopping-game",
-          title: "Play It Live: Catch the Best of 12 Apartments",
-          text: "Tour 12 hidden apartments one by one below. Pass the first 4 (37% of 12) purely to calibrate your standards—then immediately sign the first lease that beats your calibration benchmark. Then toggle '37% vs √N Math' to see the real-world upgrade.",
-          takeaway: "The 37% rule turns anxious guesswork into a clean two-phase algorithm: Calibrate, then Leap.",
+          title: "Play It Live: Tour 12 Mystery-Scale Apartments",
+          text: "Each round hides a secret score ceiling, so you can't tell whether '310 pts' is amazing or awful until you sample! Pass the first 3–4 apartments to calibrate your benchmark on the 12-slot strip, then commit to the next peak—and see how you rank against the 37% Bot and √N Bot on the exact same deck.",
+          takeaway: "Calibration turns anxious guesswork into a clean two-phase rule: Explore, then Leap.",
           visual: {
             kind: "builtin",
             visualId: "stopping-game",
-            description: "Playable 12-apartment sequential decision game with 37% vs √N probability comparison.",
+            description: "Playable mystery-scale 12-apartment tour with live history strip and 37% vs √N bot showdown.",
             interactive: true,
           },
         },
         {
           id: "sqrt-upgrade",
-          title: "The Twist Almost Nobody Knows: The √N Rule",
-          text: "The classic 37% rule assumes an absurdly harsh rule: getting #2 out of 100 counts as total failure! In real life, landing the #3 apartment is fantastic. When your goal is maximizing expected quality instead of '#1-or-bust,' mathematicians proved the optimal look phase shrinks dramatically to √N − 1.",
-          takeaway: "Out of 100 candidates, don't burn 37—calibrate on just 9 or 10, then grab the next standout!",
+          title: "The Twist Almost Nobody Knows: Why √N Beats 37% in Real Life",
+          text: "Drag the cutoff slider below across 900 simulated trials of 100 options on one shared 0–100% scale. The 37% rule maximizes catching exact #1 (37%), BUT carries a brutal 37% risk of passing #1 and getting stuck with the leftover last option! Stop around √N (~10–14%) instead: leftover risk plummets to ~12% and your odds of landing a Top-10 pick jump to ~70%.",
+          takeaway: "Unless #2 is literally worthless, calibrate on ~√N options instead of burning 37%.",
           visual: {
-            kind: "preset",
-            preset: "bar-comparison",
-            params: {
-              title: "HOW MANY TO SAMPLE OUT OF 100 OPTIONS",
-              labels: ["Classic #1-Only (1/e)", "Real-Life Best Rank (√N)"],
-              values: [37, 10],
-              accent: "#44CFCB",
-              secondaryAccent: "#E9A16B",
-              caption: "√N protects you from walking away empty-handed while still landing top-tier picks",
-            },
-            description: "Comparison between classic 37% exploration and practical √N exploration.",
+            kind: "builtin",
+            visualId: "stopping-math-chart",
+            description: "Honest shared-axis 0-100% probability curve comparing Land Top 10, Catch #1, and Stuck With Last Leftover.",
+            interactive: true,
           },
         },
         {
           id: "full-information",
-          title: "When You Already Know the Distribution",
-          text: "If you already know the market (say, exact rent prices or benchmark salaries), you don't need a blind look phase at all—you use the Threshold Rule: start demanding the top 5%, and smoothly lower your acceptance bar as your deadline approaches.",
-          takeaway: "No data? Use √N calibration. Good market data? Use a declining quality threshold.",
+          title: "When You Already Know the Market Distribution",
+          text: "If you already know exact market benchmarks (say, median rent prices or transparent salary bands), you don't need a blind look phase at all—you use a Declining Threshold Rule: demand the top 5% early, and smoothly relax your acceptance bar as your deadline approaches.",
+          takeaway: "Unknown scale? Use √N calibration. Known market? Use a declining threshold.",
           visual: {
             kind: "preset",
             preset: "branching-tree",
             params: {
               title: "CHOOSING YOUR STOPPING RULE",
-              labels: ["Unknown Pool → √N", "Winner-Take-All → 37%", "Known Market → Threshold"],
+              labels: ["Unknown Scale → √N", "Winner-Take-All → 37%", "Known Market → Threshold"],
               accent: "#A78BFA",
               secondaryAccent: "#44CFCB",
-              caption: "Match your exploration budget to the cost of settling for #2",
+              caption: "Match your look window to how much #2 still counts",
             },
             description: "Decision tree mapping real-world search problems to optimal stopping strategies.",
           },
         },
       ],
       conclusion:
-        "Even the mathematically optimal algorithm misses #1 more than half the time—which is oddly comforting. Once you follow the right stopping rule, you can release FOMO knowing no strategy in the universe could systematically beat your odds.",
+        "Even the mathematically optimal algorithm misses #1 more than half the time—which is oddly liberating. Follow the right stopping rule and release FOMO knowing no strategy in the universe can systematically beat your odds.",
     },
     full: {
       sections: [
@@ -551,36 +520,37 @@ export const newIdeas: SymposiumIdea[] = [
           id: "why-one-over-e",
           title: "Why Euler's Number e Appears Out of Thin Air",
           content:
-            "Suppose you skip the first r candidates out of N and pick the next one better than all r. The probability you catch the absolute best equals (r/N) × (1/r + 1/(r+1) + ... + 1/(N-1)). As N grows, that sum converges to −x ln(x), whose exact maximum sits at x = 1/e ≈ 0.3679—giving BOTH an exploration cutoff of 36.8% AND a win probability of 36.8%!",
+            "Suppose you skip the first x fraction of N options and take the first subsequent option better than all of them. As N grows large, your probability of catching exact #1 converges to the remarkably clean curve P(x) = −x · ln(x).\n\nDrag the slider on the left to feel both failure modes: stop too early and your benchmark is weak; wait too long and you almost certainly walked past #1. The derivative equals zero at x = 1/e ≈ 36.8%, giving BOTH the cutoff and the win rate.",
           quote:
             "The optimal stopping rule tells us not just when to stop—it tells us when to stop regretting.",
           quoteAuthor: "Brian Christian & Tom Griffiths, Algorithms to Live By",
           visual: {
             kind: "builtin",
-            visualId: "stopping-game",
-            description: "Interactive optimal stopping game and probability curve.",
+            visualId: "stopping-euler-curve",
+            description: "Interactive analytical curve of P(#1) = -x ln(x) peaking at 1/e = 36.8%.",
             interactive: true,
           },
         },
         {
           id: "practical-life",
-          title: "Applying √N to Hiring, Houses & Partnerships",
+          title: "Your Personal Optimal Stopping Planner",
           content:
-            "Searching for an apartment with 25 days before your lease ends? Spend √25 = 5 days calibrating purely to learn what your budget buys, then sign immediately on the first home that beats those first 5 days. Interviewing 16 engineers? Calibrate on the first 4. You save weeks of exhaustion AND sharply reduce the nightmare of getting stuck with the final leftover.",
+            "Put the rule to work on your next real deadline using the interactive planner on the left.\n\nSearching for an apartment with 25 days left? Under the practical √N rule, spend the first 5 days calibrating purely to learn what your budget buys—zero pressure to sign—then immediately take the first place that beats those first 5 days.",
           visual: {
             kind: "builtin",
-            visualId: "stopping-hook",
-            description: "Explore-then-exploit calibration timeline.",
+            visualId: "stopping-planner",
+            description: "Interactive personal optimal stopping calculator for any deadline or pool size N.",
+            interactive: true,
           },
         },
       ],
       practicalHeuristic: {
         title: "The √N Exploration Rule",
-        rule: "When choosing sequentially from N irreversible options and aiming for a top-tier result (not #1-or-bust), spend the first √N options purely calibrating your benchmark—then commit immediately to the first option that beats it.",
+        rule: "When choosing sequentially from N irreversible options on an unfamiliar scale and aiming for a top-tier result (not #1-or-bust), spend the first √N options purely calibrating your benchmark—then commit immediately to the first option that beats it.",
         whenToUse: [
-          "Apartment hunting or house shopping on a deadline",
+          "Apartment hunting or house shopping on a fixed deadline",
           "Hiring for a role with a rolling pipeline of candidates",
-          "Deciding when to stop researching a purchase and actually buy",
+          "Deciding when to stop researching a major purchase and pull the trigger",
         ],
       },
       references: [
@@ -598,7 +568,7 @@ export const newIdeas: SymposiumIdea[] = [
       {
         id: "r-opt-1",
         author: "Lukas P.",
-        text: "I'd heard of the 37% rule before, but NEVER the √N upgrade for maximizing expected rank! Knowing you only need to look at 5 days out of 25 instead of 9 makes it way more practical.",
+        text: "Playing the mystery-scale deck made me actually FEEL why you can't judge offer #1 without calibration—and seeing the leftover risk drop from 37% to 12% under √N was an eye-opener.",
         citations: [],
         dateCreated: "2026-12-29",
         votes: 27,

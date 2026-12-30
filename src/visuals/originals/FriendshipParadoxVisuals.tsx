@@ -22,36 +22,42 @@ const PARTY_NODES: PartyNode[] = [
 
 export const FriendshipHookVisual: React.FC = () => {
   return (
-    <div className="relative w-full h-full flex items-center justify-center">
-      <svg viewBox="0 0 220 220" className="w-full h-full max-w-[240px] max-h-[240px]">
+    <div className="relative w-full h-full flex flex-col items-center justify-between p-3.5 select-none">
+      <svg viewBox="0 0 220 205" className="w-full flex-1 min-h-0 max-w-[235px]">
         {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => {
           const angle = (i * 45 * Math.PI) / 180;
           const x = 110 + Math.cos(angle) * 72;
-          const y = 110 + Math.sin(angle) * 72;
+          const y = 102 + Math.sin(angle) * 72;
           return (
             <g key={i}>
-              <line x1="110" y1="110" x2={x} y2={y} stroke="rgba(68,207,203,0.4)" strokeWidth="1.5" />
+              <line x1="110" y1="102" x2={x} y2={y} stroke="rgba(68,207,203,0.4)" strokeWidth="1.5" />
               <motion.circle
                 cx={x}
                 cy={y}
-                r="6.5"
+                r="8.5"
                 fill="#44CFCB"
-                animate={{ scale: [1, 1.15, 1] }}
+                animate={{ scale: [1, 1.1, 1] }}
                 transition={{ duration: 2.8, repeat: Infinity, delay: i * 0.25 }}
               />
+              <text x={x} y={y + 3} textAnchor="middle" fill="#0C0B1A" fontSize="8.5" fontFamily="JetBrains Mono" fontWeight="700">
+                1
+              </text>
             </g>
           );
         })}
         <motion.circle
           cx="110"
-          cy="110"
-          r="14"
+          cy="102"
+          r="15"
           fill="#E9A16B"
-          animate={{ r: [13, 16, 13] }}
+          animate={{ r: [14, 16.5, 14] }}
           transition={{ duration: 2.6, repeat: Infinity }}
         />
-        <text x="110" y="114" textAnchor="middle" fill="#0C0B1A" fontSize="10" fontFamily="JetBrains Mono" fontWeight="700">8</text>
+        <text x="110" y="106" textAnchor="middle" fill="#0C0B1A" fontSize="11" fontFamily="JetBrains Mono" fontWeight="700">8</text>
       </svg>
+      <div className="text-[10px] font-mono text-center text-white/60">
+        8 outer nodes have 1 friend · their only friend has 8
+      </div>
     </div>
   );
 };

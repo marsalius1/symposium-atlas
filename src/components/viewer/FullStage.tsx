@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   ArrowLeft,
   BookOpen,
@@ -25,10 +25,16 @@ export const FullStage: React.FC<FullStageProps> = ({
   previewMode = false,
 }) => {
   const [readerMode, setReaderMode] = useState<"visual" | "essay">("visual");
+  const sectionSignature = idea.full.sections.map((s) => s.id).join("|");
   const [openIds, setOpenIds] = useState<string[]>(() =>
     idea.full.sections.map((s) => s.id)
   );
   const [selectedQuote, setSelectedQuote] = useState<string>("");
+
+  // Keep openIds synced whenever the idea or AI draft sections update
+  useEffect(() => {
+    setOpenIds(idea.full.sections.map((s) => s.id));
+  }, [idea.id, sectionSignature]);
 
   const toggleSection = (id: string) => {
     setOpenIds((prev) =>
@@ -45,23 +51,35 @@ export const FullStage: React.FC<FullStageProps> = ({
     }
   };
 
+  const renderParagraphs = (text: string, className: string) =>
+    text
+      .split(/\n\n+/)
+      .filter((p) => p.trim().length > 0)
+      .map((para, pIdx) => (
+        <p key={pIdx} className={className}>
+          {para.trim()}
+        </p>
+      ));
+
   return (
     <div
-      className="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-10"
+      className={`mx-auto px-4 sm:px-6 py-6 sm:py-10 ${
+        previewMode ? "max-w-3xl" : "max-w-6xl"
+      }`}
       onMouseUp={handleTextSelect}
     >
       {/* Header + Mode toggle */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
         <div>
           <div className="text-xs font-mono uppercase tracking-[0.18em] text-symposium-amber mb-1">
-            03 · Full Deep Dive
+            03 · Deep Dive Essay
           </div>
           <h2 className="font-serif text-2xl sm:text-3xl font-medium text-white">
             {idea.title}
           </h2>
         </div>
 
-        <div className="inline-flex rounded-full p-1 bg-white/8 border border-white/10 self-start">
+        <div className="inline-flex rounded-full p-1 bg-white/[0.08] border border-white/10 self-start">
           <button
             onClick={() => setReaderMode("visual")}
             className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all ${
@@ -115,15 +133,30 @@ export const FullStage: React.FC<FullStageProps> = ({
                 </button>
 
                 {isOpen && (
-                  <div className="px-6 pb-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                    <div className="lg:col-span-5 h-64 rounded-xl overflow-hidden bg-symposium-obsidian/65 border border-white/10">
-                      <IdeaVisual spec={section.visual} />
+                  <div
+                    className={`px-6 pb-6 grid gap-6 items-start ${
+                      previewMode ? "grid-cols-1" : "grid-cols-1 lg:grid-cols-12"
+                    }`}
+                  >
+                    <div
+                      className={`${
+                        previewMode ? "w-full" : "lg:col-span-6"
+                      } min-h-[320px] sm:min-h-[350px] flex flex-col rounded-xl bg-[#090916]/85 border border-white/10`}
+                    >
+                      <IdeaVisual spec={section.visual} className="flex-1 flex flex-col" />
                     </div>
 
-                    <div className="lg:col-span-7 space-y-4">
-                      <p className="text-sm sm:text-base text-white/85 leading-relaxed">
-                        {section.content}
-                      </p>
+                    <div
+                      className={`${
+                        previewMode ? "w-full" : "lg:col-span-6"
+                      } space-y-4`}
+                    >
+                      <div className="space-y-3">
+                        {renderParagraphs(
+                          section.content,
+                          "text-sm sm:text-base text-white/85 leading-relaxed"
+                        )}
+                      </div>
 
                       {section.quote && (
                         <blockquote className="rounded-xl p-4 bg-white/5 border-l-2 border-symposium-amber">
@@ -150,13 +183,13 @@ export const FullStage: React.FC<FullStageProps> = ({
             {idea.main.intro}
           </p>
           {idea.full.sections.map((section, idx) => (
-            <div key={section.id || idx} className="space-y-3">
+            <div key={section.id || idx} className="space-y-3.5">
               <h3 className="font-serif text-2xl text-symposium-amber">
                 {section.title}
               </h3>
-              <p className="text-base text-white/85 leading-8">
-                {section.content}
-              </p>
+              <div className="space-y-3.5">
+                {renderParagraphs(section.content, "text-base text-white/85 leading-8")}
+              </div>
               {section.quote && (
                 <blockquote className="pl-4 border-l-2 border-symposium-teal my-4">
                   <p className="font-serif italic text-white/90">
@@ -197,7 +230,7 @@ export const FullStage: React.FC<FullStageProps> = ({
             {idea.full.practicalHeuristic.whenToUse.map((item, i) => (
               <div
                 key={i}
-                className="rounded-xl p-3 bg-symposium-obsidian/50 border border-white/10 text-xs text-white/80 flex items-start gap-2"
+                className="rounded-xl p-3 bg-symposium-obsidian/55 border border-white/10 text-xs text-white/85 flex items-start gap-2"
               >
                 <CheckCircle2 className="w-4 h-4 text-symposium-emerald shrink-0 mt-0.5" />
                 <span>{item}</span>
@@ -238,8 +271,8 @@ export const FullStage: React.FC<FullStageProps> = ({
 
       {/* Floating Highlight-to-Respond Helper */}
       {!previewMode && selectedQuote && (
-        <div className="fixed bottom-20 left-1/2 -translate-x-1/2 z-40 glass-panel-strong rounded-full px-4 py-2 shadow-2xl border border-symposium-teal/40 flex items-center gap-3">
-          <span className="text-xs text-white/70 max-w-[200px] truncate italic">
+        <div className="fixed bottom-20 left-1/2 -translate-x-1/2 z-40 glass-panel-strong rounded-full px-4 py-2 shadow-2xl border border-symposium-teal/40 flex items-center gap-3 max-w-[92vw]">
+          <span className="text-xs text-white/75 max-w-[180px] truncate italic">
             &ldquo;{selectedQuote}&rdquo;
           </span>
           <button
@@ -247,7 +280,7 @@ export const FullStage: React.FC<FullStageProps> = ({
               onOpenDiscussion(selectedQuote);
               setSelectedQuote("");
             }}
-            className="text-xs font-semibold px-3 py-1 rounded-full bg-symposium-teal text-symposium-obsidian"
+            className="text-xs font-semibold px-3 py-1 rounded-full bg-symposium-teal text-symposium-obsidian shrink-0"
           >
             Quote in Discussion
           </button>
@@ -259,15 +292,15 @@ export const FullStage: React.FC<FullStageProps> = ({
         <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
           <button
             onClick={onGoBack}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-medium bg-white/8 hover:bg-white/15 text-white/85 transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-medium bg-white/[0.08] hover:bg-white/15 border border-white/10 text-white/85 transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
-            Back to Core Mechanism
+            Back to Playground
           </button>
 
           <button
             onClick={() => onOpenDiscussion()}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold bg-white/12 hover:bg-white/20 border border-white/15 text-white transition-all"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold bg-white/[0.12] hover:bg-white/20 border border-white/15 text-white transition-all"
           >
             <MessageSquare className="w-4 h-4 text-symposium-amber" />
             Discussion ({idea.responses.length})

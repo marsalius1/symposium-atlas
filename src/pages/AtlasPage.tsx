@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Clock, Layers, Sparkles } from "lucide-react";
 import type { SymposiumIdea } from "../types/idea";
-import { DISCIPLINES } from "../data";
 import { IdeaVisual } from "../visuals/VisualRegistry";
 
 interface AtlasPageProps {
@@ -12,6 +11,12 @@ interface AtlasPageProps {
 
 export const AtlasPage: React.FC<AtlasPageProps> = ({ ideas }) => {
   const [selectedDiscipline, setSelectedDiscipline] = useState<string>("All");
+
+  // Derive discipline pills dynamically so AI co-created disciplines always appear
+  const disciplines = useMemo(() => {
+    const unique = Array.from(new Set(ideas.map((i) => i.discipline).filter(Boolean)));
+    return ["All", ...unique];
+  }, [ideas]);
 
   const filtered = useMemo(() => {
     if (selectedDiscipline === "All") return ideas;
@@ -46,10 +51,14 @@ export const AtlasPage: React.FC<AtlasPageProps> = ({ ideas }) => {
         </Link>
       </div>
 
-      {/* Discipline Filter Pills */}
+      {/* Dynamic Discipline Filter Pills */}
       <div className="flex flex-wrap gap-2 mb-8">
-        {DISCIPLINES.map((disc) => {
+        {disciplines.map((disc) => {
           const active = selectedDiscipline === disc;
+          const count =
+            disc === "All"
+              ? ideas.length
+              : ideas.filter((i) => i.discipline === disc).length;
           return (
             <button
               key={disc}
@@ -57,10 +66,10 @@ export const AtlasPage: React.FC<AtlasPageProps> = ({ ideas }) => {
               className={`px-3.5 py-1.5 rounded-full text-xs font-mono transition-all border ${
                 active
                   ? "bg-symposium-teal text-symposium-obsidian border-symposium-teal font-bold"
-                  : "bg-white/5 text-white/70 border-white/10 hover:bg-white/10 hover:text-white"
+                  : "bg-white/5 text-white/75 border-white/10 hover:bg-white/10 hover:text-white"
               }`}
             >
-              {disc}
+              {disc} <span className="opacity-70">({count})</span>
             </button>
           );
         })}
@@ -79,28 +88,30 @@ export const AtlasPage: React.FC<AtlasPageProps> = ({ ideas }) => {
               to={`/idea/${idea.slug}`}
               className="group glass-panel rounded-2xl overflow-hidden flex flex-col h-full hover:border-white/25 transition-all hover:-translate-y-1"
             >
-              {/* Mini live visual preview */}
-              <div className="h-44 bg-symposium-obsidian/70 border-b border-white/8 overflow-hidden relative pointer-events-none">
-                <IdeaVisual spec={idea.hook.visual} />
-                {idea.badge && (
-                  <span
-                    className="absolute top-3 left-3 text-[10px] font-mono uppercase px-2 py-0.5 rounded-full font-semibold backdrop-blur-md"
-                    style={{
-                      background: `${idea.accentColor}26`,
-                      color: idea.accentColor,
-                      border: `1px solid ${idea.accentColor}55`,
-                    }}
-                  >
-                    {idea.badge}
-                  </span>
-                )}
+              {/* Spacious preview frame in compact mode with zero overlapping badges */}
+              <div className="h-56 bg-[#090916]/85 border-b border-white/[0.08] overflow-hidden flex flex-col pointer-events-none">
+                <IdeaVisual spec={idea.hook.visual} compact className="flex-1 flex flex-col" />
               </div>
 
               <div className="p-5 flex-1 flex flex-col justify-between">
                 <div>
-                  <div className="flex items-center justify-between text-[11px] font-mono text-white/50 mb-1.5">
-                    <span>{idea.discipline}</span>
-                    <span className="inline-flex items-center gap-1">
+                  <div className="flex items-center justify-between gap-2 text-[11px] font-mono text-white/55 mb-2">
+                    <div className="flex items-center gap-2 min-w-0">
+                      {idea.badge && (
+                        <span
+                          className="text-[10px] uppercase px-2 py-0.5 rounded-full font-semibold shrink-0"
+                          style={{
+                            background: `${idea.accentColor}24`,
+                            color: idea.accentColor,
+                            border: `1px solid ${idea.accentColor}50`,
+                          }}
+                        >
+                          {idea.badge}
+                        </span>
+                      )}
+                      <span className="truncate">{idea.discipline}</span>
+                    </div>
+                    <span className="inline-flex items-center gap-1 shrink-0">
                       <Clock className="w-3 h-3" /> {idea.readMinutes}m
                     </span>
                   </div>
@@ -112,9 +123,9 @@ export const AtlasPage: React.FC<AtlasPageProps> = ({ ideas }) => {
                   </p>
                 </div>
 
-                <div className="mt-4 pt-3 border-t border-white/8 flex items-center justify-between text-xs font-mono">
-                  <span className="inline-flex items-center gap-1 text-white/50">
-                    <Layers className="w-3.5 h-3.5" /> Complexity {idea.complexity}/10
+                <div className="mt-4 pt-3 border-t border-white/[0.08] flex items-center justify-between text-xs font-mono">
+                  <span className="inline-flex items-center gap-1 text-white/55">
+                    <Layers className="w-3.5 h-3.5" /> Depth {idea.complexity}/10
                   </span>
                   <span className="inline-flex items-center gap-1 text-symposium-amber group-hover:translate-x-0.5 transition-transform">
                     Open <ArrowUpRight className="w-3.5 h-3.5" />
