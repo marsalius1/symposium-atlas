@@ -45,14 +45,9 @@ export const FriendshipHookVisual: React.FC = () => {
             </g>
           );
         })}
-        <motion.circle
-          cx="110"
-          cy="102"
-          r="15"
-          fill="#E9A16B"
-          animate={{ r: [14, 16.5, 14] }}
-          transition={{ duration: 2.6, repeat: Infinity }}
-        />
+        <circle cx="110" cy="102" r="15" fill="#E9A16B">
+          <animate attributeName="r" values="14;16.5;14" dur="2.6s" repeatCount="indefinite" />
+        </circle>
         <text x="110" y="106" textAnchor="middle" fill="#0C0B1A" fontSize="11" fontFamily="JetBrains Mono" fontWeight="700">8</text>
       </svg>
       <div className="text-[10px] font-mono text-center text-white/60">

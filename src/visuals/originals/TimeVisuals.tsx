@@ -38,8 +38,8 @@ export const TimeHookVisual: React.FC = () => {
             transition={{ duration: 3.2, repeat: Infinity, delay: idx * 0.7 }}
           />
         ))}
-        {/* Forward & backward clock hands */}
-        <motion.line
+        {/* Forward & backward clock hands pinned strictly to center (110, 110) */}
+        <line
           x1="110"
           y1="110"
           x2="110"
@@ -47,11 +47,17 @@ export const TimeHookVisual: React.FC = () => {
           stroke="#E9A16B"
           strokeWidth="2.5"
           strokeLinecap="round"
-          style={{ originX: "110px", originY: "110px" }}
-          animate={{ rotate: 360 }}
-          transition={{ duration: 12, repeat: Infinity, ease: "linear" }}
-        />
-        <motion.line
+        >
+          <animateTransform
+            attributeName="transform"
+            type="rotate"
+            from="0 110 110"
+            to="360 110 110"
+            dur="12s"
+            repeatCount="indefinite"
+          />
+        </line>
+        <line
           x1="110"
           y1="110"
           x2="148"
@@ -59,10 +65,16 @@ export const TimeHookVisual: React.FC = () => {
           stroke="#A78BFA"
           strokeWidth="2"
           strokeLinecap="round"
-          style={{ originX: "110px", originY: "110px" }}
-          animate={{ rotate: -360 }}
-          transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-        />
+        >
+          <animateTransform
+            attributeName="transform"
+            type="rotate"
+            from="0 110 110"
+            to="-360 110 110"
+            dur="20s"
+            repeatCount="indefinite"
+          />
+        </line>
         <circle cx="110" cy="110" r="4.5" fill="#FFFFFF" />
         <text x="110" y="22" textAnchor="middle" fill="#44CFCB" fontSize="9" fontFamily="JetBrains Mono">FUTURE</text>
         <text x="110" y="206" textAnchor="middle" fill="#A78BFA" fontSize="9" fontFamily="JetBrains Mono">PAST</text>
@@ -101,18 +113,15 @@ export const BlockUniverseInteractive: React.FC = () => {
         <line x1="35" y1="85" x2="265" y2="85" stroke="rgba(255,255,255,0.14)" strokeDasharray="3 4" />
 
         {/* Tilted 'NOW' plane centered cleanly on y=85 */}
-        <motion.polygon
-          animate={{
-            points: `40,${sliceYAtA - 6} 260,${sliceYAtB - 6} 260,${sliceYAtB + 6} 40,${sliceYAtA + 6}`,
-          }}
-          transition={{ type: "spring", stiffness: 220, damping: 24 }}
+        <polygon
+          points={`40,${sliceYAtA - 6} 260,${sliceYAtB - 6} 260,${sliceYAtB + 6} 40,${sliceYAtA + 6}`}
           fill="rgba(233,161,107,0.16)"
         />
-        <motion.line
+        <line
           x1="40"
+          y1={sliceYAtA}
           x2="260"
-          animate={{ y1: sliceYAtA, y2: sliceYAtB }}
-          transition={{ type: "spring", stiffness: 220, damping: 24 }}
+          y2={sliceYAtB}
           stroke="#E9A16B"
           strokeWidth="2.5"
         />
@@ -183,7 +192,7 @@ export const TimeFlowVsEntropyVisual: React.FC = () => {
             cy={y}
             r="3.5"
             fill="#A78BFA"
-            animate={{ cx: [x - 4, x + 4, x - 4], cy: [y + 3, y - 3, y + 3] }}
+            animate={{ x: [-4, 4, -4], y: [3, -3, 3] }}
             transition={{ duration: 3 + (idx % 3), repeat: Infinity, ease: "easeInOut" }}
           />
         ))}

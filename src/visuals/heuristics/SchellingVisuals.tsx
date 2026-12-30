@@ -203,7 +203,12 @@ export const SchellingHookVisual: React.FC = () => {
           <span className="inline-flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-[2px] bg-symposium-amber inline-block" /> Group A</span>
           <span className="inline-flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-[2px] bg-symposium-teal inline-block" /> Group B</span>
           <span className="inline-flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-[2px] bg-white/10 border border-white/20 inline-block" /> Empty</span>
-          <span className="inline-flex items-center gap-1"><span className="w-1.5 h-1.5 rounded-full bg-[#0C0B1A] ring-1 ring-white inline-block" /> Unhappy</span>
+          <span className="inline-flex items-center gap-1">
+            <span className="w-3 h-3 rounded-[2px] bg-symposium-amber inline-flex items-center justify-center">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#0C0B1A]" />
+            </span>{" "}
+            Unhappy
+          </span>
         </div>
       )}
 
@@ -353,7 +358,12 @@ export const SchellingInteractiveLab: React.FC = () => {
         <span className="inline-flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-[2px] bg-symposium-amber inline-block" /> Amber</span>
         <span className="inline-flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-[2px] bg-symposium-teal inline-block" /> Teal</span>
         <span className="inline-flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-[2px] bg-white/10 border border-white/20 inline-block" /> Vacant</span>
-        <span className="inline-flex items-center gap-1"><span className="w-1.5 h-1.5 rounded-full bg-[#0C0B1A] ring-1 ring-white inline-block" /> Dot = Unhappy</span>
+        <span className="inline-flex items-center gap-1">
+          <span className="w-3 h-3 rounded-[2px] bg-symposium-amber inline-flex items-center justify-center">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#0C0B1A]" />
+          </span>{" "}
+          Dot = Unhappy
+        </span>
       </div>
 
       {/* Grid + Telemetry */}
@@ -822,13 +832,19 @@ export const SchellingDiversityLab: React.FC = () => {
         </div>
       </div>
 
-      {/* Micro-legend showing BOTH lonely and echo-chamber unhappiness */}
+      {/* Micro-legend showing BOTH lonely and echo-chamber unhappiness matching exact grid tiles */}
       <div className="flex flex-wrap items-center gap-3 text-[9.5px] font-mono text-white/60">
-        <span className="inline-flex items-center gap-1">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#0C0B1A] ring-1 ring-white inline-block" /> Lonely (&lt;35% same)
+        <span className="inline-flex items-center gap-1.5">
+          <span className="w-3 h-3 rounded-[2px] bg-symposium-amber inline-flex items-center justify-center">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#0C0B1A]" />
+          </span>
+          Lonely (&lt;35% same)
         </span>
-        <span className="inline-flex items-center gap-1">
-          <span className="w-2 h-2 rounded-full border-[1.5px] border-white ring-1 ring-[#0C0B1A] inline-block" /> Echo chamber (&gt;72% same)
+        <span className="inline-flex items-center gap-1.5">
+          <span className="w-3 h-3 rounded-[2px] bg-symposium-teal inline-flex items-center justify-center">
+            <span className="w-2 h-2 rounded-full border-[1.5px] border-white" />
+          </span>
+          Echo chamber (&gt;72% same)
         </span>
       </div>
 

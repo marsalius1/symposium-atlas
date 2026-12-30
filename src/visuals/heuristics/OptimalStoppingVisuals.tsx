@@ -51,7 +51,7 @@ export const StoppingHookVisual: React.FC = () => {
                 fill={fill}
                 initial={{ scaleY: 0 }}
                 animate={{ scaleY: 1 }}
-                style={{ originY: "122px" }}
+                style={{ transformOrigin: "50% 100%", transformBox: "fill-box" }}
                 transition={{ delay: idx * 0.06, duration: 0.4 }}
               />
               <text
@@ -419,8 +419,8 @@ export const StoppingStrategyCurve: React.FC = () => {
 
   return (
     <div className="w-full h-full flex flex-col justify-between p-4 select-none gap-2">
-      <div className="flex items-center justify-between text-[10.5px] font-mono">
-        <span className="text-white/75">N = 100 OPTIONS · SHARED 0–100% AXIS</span>
+      <div className="flex flex-wrap items-center justify-between gap-1 text-[10px] sm:text-[10.5px] font-mono">
+        <span className="text-white/75">N=100 · SHARED 0–100% AXIS</span>
         <span className="text-symposium-amber font-bold">Explore {active.r}% → Avg #{active.avgRank}</span>
       </div>
 
@@ -490,7 +490,7 @@ export const StoppingStrategyCurve: React.FC = () => {
           aria-label="Explore cutoff percentage"
           className="symposium-slider w-full"
         />
-        <div className="flex justify-center gap-2 text-[10px] font-mono">
+        <div className="flex flex-wrap justify-center gap-1.5 sm:gap-2 text-[10px] font-mono">
           <button
             onClick={() => setCutoffPct(12)}
             className={`px-2.5 py-0.5 rounded border ${

@@ -124,15 +124,9 @@ export const ProximityBiasRadar: React.FC = () => {
 
         <text x="165" y="88" fill="#44CFCB" fontSize="8" fontFamily="JetBrains Mono">Distant / Statistical</text>
         <rect x="165" y="93" width="24" height="8" rx="4" fill="rgba(68,207,203,0.4)" />
-        <motion.rect
-          x="165"
-          y="105"
-          height="8"
-          rx="4"
-          fill="#44CFCB"
-          animate={{ width: [24, 96, 96, 24] }}
-          transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-        />
+        <rect x="165" y="105" width="24" height="8" rx="4" fill="#44CFCB">
+          <animate attributeName="width" values="24;96;96;24" dur="4s" repeatCount="indefinite" />
+        </rect>
         <text x="165" y="128" fill="rgba(68,207,203,0.8)" fontSize="7.5" fontFamily="JetBrains Mono">Equal Moral Weight ↑</text>
       </svg>
     </div>

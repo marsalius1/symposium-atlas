@@ -61,7 +61,7 @@ export const ResponsesDrawer: React.FC<ResponsesDrawerProps> = ({
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ type: "spring", damping: 28, stiffness: 280 }}
-            className="fixed right-0 top-0 bottom-0 w-full max-w-md z-50 glass-panel-strong border-l border-white/15 flex flex-col"
+            className="fixed right-0 top-0 h-[100dvh] w-full max-w-md z-50 glass-panel-strong border-l border-white/15 flex flex-col overflow-hidden"
           >
             <div className="p-5 border-b border-white/10 flex items-center justify-between">
               <div>
@@ -167,33 +167,33 @@ export const ResponsesDrawer: React.FC<ResponsesDrawerProps> = ({
                   )}
                 </div>
               )}
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <input
                   type="text"
                   placeholder="Your name (optional)"
                   value={author}
                   onChange={(e) => setAuthor(e.target.value)}
-                  className="px-3 py-2 rounded-lg bg-white/[0.08] border border-white/10 text-xs text-white placeholder:text-white/40 focus:outline-none focus:border-symposium-teal"
+                  className="w-full min-w-0 px-3 py-2 rounded-lg bg-white/[0.08] border border-white/10 text-xs text-white placeholder:text-white/40 focus:outline-none focus:border-symposium-teal"
                 />
                 <input
                   type="text"
                   placeholder="Citation (optional)"
                   value={citationText}
                   onChange={(e) => setCitationText(e.target.value)}
-                  className="px-3 py-2 rounded-lg bg-white/[0.08] border border-white/10 text-xs text-white placeholder:text-white/40 focus:outline-none focus:border-symposium-teal"
+                  className="w-full min-w-0 px-3 py-2 rounded-lg bg-white/[0.08] border border-white/10 text-xs text-white placeholder:text-white/40 focus:outline-none focus:border-symposium-teal"
                 />
               </div>
-              <div className="flex gap-2">
+              <div className="flex gap-2 items-stretch">
                 <textarea
                   rows={2}
                   placeholder="Add a counterpoint, edge case, or real-world example..."
                   value={text}
                   onChange={(e) => setText(e.target.value)}
-                  className="flex-1 px-3 py-2 rounded-lg bg-white/[0.08] border border-white/10 text-xs text-white placeholder:text-white/40 focus:outline-none focus:border-symposium-teal resize-none"
+                  className="flex-1 min-w-0 px-3 py-2 rounded-lg bg-white/[0.08] border border-white/10 text-xs text-white placeholder:text-white/40 focus:outline-none focus:border-symposium-teal resize-none"
                 />
                 <button
                   type="submit"
-                  className="px-3.5 rounded-lg bg-symposium-teal text-symposium-obsidian font-semibold hover:brightness-110 transition-all flex items-center justify-center"
+                  className="shrink-0 px-4 rounded-lg bg-symposium-teal text-symposium-obsidian font-semibold hover:brightness-110 transition-all flex items-center justify-center"
                   aria-label="Post response"
                 >
                   <Send className="w-4 h-4" />

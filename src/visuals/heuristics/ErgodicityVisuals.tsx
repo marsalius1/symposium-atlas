@@ -571,10 +571,11 @@ export const KellyCriterionLab: React.FC = () => {
       {/* Live 1-Head + 1-Tail Arithmetic Strip */}
       <div className="rounded-lg px-3 py-1.5 bg-white/[0.05] border border-white/10 font-mono text-[10.5px] flex flex-wrap items-center justify-between gap-1">
         <span className="text-white/75">
-          1H + 1T: $100 × {winMult.toFixed(2)} × {lossMult.toFixed(2)} ={" "}
+          1H + 1T: $100 × {Math.abs(winMult * 100 - Math.round(winMult * 100)) < 1e-6 ? winMult.toFixed(2) : winMult.toFixed(3)} ×{" "}
+          {Math.abs(lossMult * 100 - Math.round(lossMult * 100)) < 1e-6 ? lossMult.toFixed(2) : lossMult.toFixed(3)} ={" "}
           <strong className={twoFlipDeltaPct >= 0 ? "text-symposium-emerald" : "text-symposium-coral"}>
             ${twoFlipResult.toFixed(2)} ({twoFlipDeltaPct >= 0 ? "+" : ""}
-            {twoFlipDeltaPct.toFixed(1)}%)
+            {twoFlipDeltaPct.toFixed(2).replace(/\.00$/, ".0")}%)
           </strong>
         </span>
         <span className={`font-semibold ${regimeBadge.color}`}>{regimeBadge.text}</span>
@@ -651,10 +652,10 @@ export const ErgodicityFourUniversesVisual: React.FC = () => {
         <span className="text-[11px] font-mono uppercase tracking-wider text-white/70">
           {view === "two-flip" ? "THE 2-FLIP PROOF (4 EQUAL UNIVERSES)" : "AFTER 100 FLIPS (EXACT LOG SCALE)"}
         </span>
-        <div className="inline-flex rounded-full bg-white/[0.08] p-0.5 border border-white/10 text-[10px] font-mono">
+        <div className="inline-flex shrink-0 rounded-full bg-white/[0.08] p-0.5 border border-white/10 text-[10px] font-mono">
           <button
             onClick={() => setView("two-flip")}
-            className={`px-2.5 py-0.5 rounded-full transition-colors ${
+            className={`px-2.5 py-0.5 rounded-full transition-colors whitespace-nowrap ${
               view === "two-flip" ? "bg-symposium-teal text-symposium-obsidian font-bold" : "text-white/70"
             }`}
           >
@@ -662,7 +663,7 @@ export const ErgodicityFourUniversesVisual: React.FC = () => {
           </button>
           <button
             onClick={() => setView("hundred")}
-            className={`px-2.5 py-0.5 rounded-full transition-colors ${
+            className={`px-2.5 py-0.5 rounded-full transition-colors whitespace-nowrap ${
               view === "hundred" ? "bg-symposium-amber text-symposium-obsidian font-bold" : "text-white/70"
             }`}
           >
@@ -680,8 +681,8 @@ export const ErgodicityFourUniversesVisual: React.FC = () => {
 
             <path d="M 60 76 L 106 42" stroke="#34D399" strokeWidth="1.8" />
             <path d="M 60 86 L 106 120" stroke="#F97B5C" strokeWidth="1.8" />
-            <text x="78" y="51" fill="#34D399" fontSize="8" fontFamily="JetBrains Mono">H +50%</text>
-            <text x="74" y="116" fill="#F97B5C" fontSize="8" fontFamily="JetBrains Mono">T −40%</text>
+            <text x="68" y="45" fill="#34D399" fontSize="8" fontFamily="JetBrains Mono">H +50%</text>
+            <text x="62" y="128" fill="#F97B5C" fontSize="8" fontFamily="JetBrains Mono">T −40%</text>
 
             <rect x="108" y="25" width="58" height="32" rx="7" fill="rgba(52,211,153,0.12)" stroke="#34D399" strokeOpacity="0.6" />
             <text x="137" y="45" textAnchor="middle" fill="#34D399" fontSize="11" fontFamily="JetBrains Mono" fontWeight="700">$150</text>
@@ -873,19 +874,19 @@ export const ErgodicityAdditiveVsMultVisual: React.FC = () => {
 
         {/* Personal Timeline */}
         <path
-          d={isAdd ? "M 38 66 Q 150 52, 284 27" : "M 38 66 Q 150 84, 284 98"}
+          d={isAdd ? "M 38 66 Q 150 52, 284 27" : "M 38 66 Q 128 92, 284 99"}
           fill="none"
           stroke={isAdd ? "#34D399" : "#F97B5C"}
           strokeWidth="2.8"
         />
 
-        {/* Label placed cleanly in open negative space */}
+        {/* Label placed cleanly in open negative space below $100 line and above coral curve */}
         <text
           x="284"
-          y={isAdd ? 84 : 58}
+          y={isAdd ? 85 : 78}
           textAnchor="end"
           fill={isAdd ? "#34D399" : "#F97B5C"}
-          fontSize="8.5"
+          fontSize="8"
           fontFamily="JetBrains Mono"
           fontWeight="700"
         >

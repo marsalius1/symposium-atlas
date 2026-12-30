@@ -25,15 +25,18 @@ export const ComplexSystemsHookVisual: React.FC = () => {
       <svg viewBox="0 0 220 220" className="w-full h-full max-w-[240px] max-h-[240px]">
         <circle cx="110" cy="110" r="88" fill="none" stroke="#44CFCB" strokeOpacity="0.28" strokeDasharray="3 4" />
         {/* Expanding selection wave */}
-        <motion.circle
+        <circle
           cx="110"
           cy="110"
+          r="24"
           fill="rgba(249,123,92,0.06)"
           stroke="#F97B5C"
           strokeWidth="1.5"
-          animate={{ r: [24, 88], opacity: [0.85, 0] }}
-          transition={{ duration: 4.5, repeat: Infinity, ease: "easeOut" }}
-        />
+          opacity="0.85"
+        >
+          <animate attributeName="r" values="24;88" dur="4.5s" repeatCount="indefinite" />
+          <animate attributeName="opacity" values="0.85;0" dur="4.5s" repeatCount="indefinite" />
+        </circle>
         {/* Unviable mutations getting culled */}
         {outerDots.map((dot, idx) => (
           <motion.circle
@@ -49,15 +52,15 @@ export const ComplexSystemsHookVisual: React.FC = () => {
         {/* Core viable region */}
         <circle cx="110" cy="110" r="36" fill="rgba(233,161,107,0.08)" stroke="#E9A16B" strokeWidth="1.5" />
         {coreDots.map((dot, idx) => (
-          <motion.circle
-            key={`c-${idx}`}
-            cx={dot.x}
-            cy={dot.y}
-            r="4"
-            fill="#E9A16B"
-            animate={{ r: [3.6, 4.8, 3.6] }}
-            transition={{ duration: 3, repeat: Infinity, delay: idx * 0.3 }}
-          />
+          <circle key={`c-${idx}`} cx={dot.x} cy={dot.y} r="4" fill="#E9A16B">
+            <animate
+              attributeName="r"
+              values="3.6;4.8;3.6"
+              dur="3s"
+              begin={`${(idx * 0.3).toFixed(1)}s`}
+              repeatCount="indefinite"
+            />
+          </circle>
         ))}
         <circle cx="110" cy="110" r="5" fill="#44CFCB" />
         <text x="110" y="210" textAnchor="middle" fill="rgba(255,255,255,0.55)" fontSize="8.5" fontFamily="JetBrains Mono">
@@ -136,12 +139,18 @@ export const AdversarialBalanceVisual: React.FC = () => {
       <svg viewBox="0 0 280 155" className="w-full h-full">
         {/* Fulcrum */}
         <polygon points="140,126 126,144 154,144" fill="rgba(255,255,255,0.2)" />
-        {/* Oscillating balance beam */}
-        <motion.g
-          style={{ originX: "140px", originY: "118px" }}
-          animate={{ rotate: [-6, 6, -6] }}
-          transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
-        >
+        {/* Oscillating balance beam centered on fulcrum (140, 118) */}
+        <g>
+          <animateTransform
+            attributeName="transform"
+            type="rotate"
+            values="-6 140 118;6 140 118;-6 140 118"
+            keyTimes="0;0.5;1"
+            calcMode="spline"
+            keySplines="0.42 0 0.58 1;0.42 0 0.58 1"
+            dur="4.5s"
+            repeatCount="indefinite"
+          />
           <line x1="44" y1="118" x2="236" y2="118" stroke="#FFFFFF" strokeOpacity="0.6" strokeWidth="2.5" strokeLinecap="round" />
           <rect x="26" y="72" width="76" height="40" rx="8" fill="rgba(233,161,107,0.16)" stroke="#E9A16B" strokeWidth="1.5" />
           <text x="64" y="90" textAnchor="middle" fill="#E9A16B" fontSize="9.5" fontFamily="JetBrains Mono" fontWeight="600">PRESERVE</text>
@@ -150,7 +159,7 @@ export const AdversarialBalanceVisual: React.FC = () => {
           <rect x="178" y="72" width="76" height="40" rx="8" fill="rgba(68,207,203,0.16)" stroke="#44CFCB" strokeWidth="1.5" />
           <text x="216" y="90" textAnchor="middle" fill="#44CFCB" fontSize="9.5" fontFamily="JetBrains Mono" fontWeight="600">ADAPT</text>
           <text x="216" y="103" textAnchor="middle" fill="rgba(255,255,255,0.65)" fontSize="7.5">Outrun Competitors</text>
-        </motion.g>
+        </g>
         <text x="140" y="24" textAnchor="middle" fill="rgba(255,255,255,0.75)" fontSize="9.5" fontFamily="JetBrains Mono">
           ADVERSARIAL ADJUDICATION
         </text>

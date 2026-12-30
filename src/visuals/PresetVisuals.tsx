@@ -156,30 +156,34 @@ export const PresetVisual: React.FC<{ spec: VisualSpec }> = ({ spec }) => {
         )}
 
         {preset === "orbital-balance" && (
-          <svg viewBox="0 0 300 155" className="w-full h-full">
-            <circle cx="150" cy="78" r="46" fill="none" stroke="rgba(255,255,255,0.16)" strokeDasharray="3 4" />
-            <motion.g
-              style={{ originX: "150px", originY: "78px" }}
-              animate={{ rotate: 360 }}
-              transition={{ duration: 24, repeat: Infinity, ease: "linear" }}
-            >
-              <circle cx="150" cy="32" r="4" fill={accent} />
-              <circle cx="190" cy="101" r="4" fill={secondary} />
-              <circle cx="110" cy="101" r="4" fill="#A78BFA" />
-            </motion.g>
+          <svg viewBox="0 0 300 158" className="w-full h-full">
+            <circle cx="150" cy="80" r="38" fill="none" stroke="rgba(255,255,255,0.16)" strokeDasharray="3 4" />
+            <g>
+              <animateTransform
+                attributeName="transform"
+                type="rotate"
+                from="0 150 80"
+                to="360 150 80"
+                dur="24s"
+                repeatCount="indefinite"
+              />
+              <circle cx="150" cy="42" r="3.8" fill={accent} />
+              <circle cx="183" cy="99" r="3.8" fill={secondary} />
+              <circle cx="117" cy="99" r="3.8" fill="#A78BFA" />
+            </g>
             {[
-              { x: 150, y: 18, text: labels[0] || "Force 1", color: accent },
-              { x: 224, y: 128, text: labels[1] || "Force 2", color: secondary },
-              { x: 76, y: 128, text: labels[2] || "Force 3", color: "#A78BFA" },
+              { x: 150, y: 20, labelY: 16, text: labels[0] || "Force 1", color: accent },
+              { x: 224, y: 126, labelY: 142, text: labels[1] || "Force 2", color: secondary },
+              { x: 76, y: 126, labelY: 142, text: labels[2] || "Force 3", color: "#A78BFA" },
             ].map((node, i) => (
               <g key={i}>
-                <line x1="150" y1="78" x2={node.x} y2={node.y} stroke={node.color} strokeOpacity="0.32" />
-                <text x={node.x} y={node.y + (i === 0 ? -2 : 12)} textAnchor="middle" fill={node.color} fontSize="9.5" fontFamily="JetBrains Mono" fontWeight="600">
+                <line x1="150" y1="80" x2={node.x} y2={node.y} stroke={node.color} strokeOpacity="0.32" />
+                <text x={node.x} y={node.labelY} textAnchor="middle" fill={node.color} fontSize="9.5" fontFamily="JetBrains Mono" fontWeight="600">
                   {node.text}
                 </text>
               </g>
             ))}
-            <circle cx="150" cy="78" r="11" fill="rgba(255,255,255,0.1)" stroke="#FFFFFF" strokeOpacity="0.6" />
+            <circle cx="150" cy="80" r="11" fill="rgba(255,255,255,0.1)" stroke="#FFFFFF" strokeOpacity="0.6" />
           </svg>
         )}
 
@@ -206,22 +210,25 @@ export const PresetVisual: React.FC<{ spec: VisualSpec }> = ({ spec }) => {
                       <polygon points={`${x + 62},66 ${x + 68},70 ${x + 62},74`} fill={color} />
                     </>
                   )}
-                  <motion.rect
-                    x={x - 42}
-                    y="42"
-                    width="84"
-                    height="56"
-                    rx="10"
-                    fill="rgba(255,255,255,0.06)"
-                    stroke={color}
-                    strokeWidth="1.5"
-                    animate={{ y: [42, 39, 42] }}
-                    transition={{ duration: 3, repeat: Infinity, delay: i * 0.4 }}
-                  />
-                  <text x={x} y={l2 ? 66 : 73} textAnchor="middle" fill="#FFFFFF" fontSize="9.5" fontFamily="JetBrains Mono" fontWeight="500">
-                    <tspan x={x}>{l1}</tspan>
-                    {l2 && <tspan x={x} dy="13">{l2}</tspan>}
-                  </text>
+                  <motion.g
+                    animate={{ y: [0, -3, 0] }}
+                    transition={{ duration: 3, repeat: Infinity, delay: i * 0.4, ease: "easeInOut" }}
+                  >
+                    <rect
+                      x={x - 42}
+                      y="42"
+                      width="84"
+                      height="56"
+                      rx="10"
+                      fill="rgba(255,255,255,0.06)"
+                      stroke={color}
+                      strokeWidth="1.5"
+                    />
+                    <text x={x} y={l2 ? 66 : 73} textAnchor="middle" fill="#FFFFFF" fontSize="9.5" fontFamily="JetBrains Mono" fontWeight="500">
+                      <tspan x={x}>{l1}</tspan>
+                      {l2 && <tspan x={x} dy="13">{l2}</tspan>}
+                    </text>
+                  </motion.g>
                 </g>
               );
             })}
