@@ -185,8 +185,9 @@ export async function callIsolatedAiProvider(
     };
 
     if (isReasoningSeries) {
-      payload.max_completion_tokens = 6000;
-      payload.reasoning_effort = "low";
+      payload.max_completion_tokens = 5000;
+      payload.reasoning_effort = "none";
+      payload.temperature = 0.75;
     } else {
       payload.max_tokens = 4096;
       payload.temperature = 0.75;
