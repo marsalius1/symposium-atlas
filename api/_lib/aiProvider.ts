@@ -24,6 +24,13 @@ export interface ProviderTurnResult {
  * Priority: Gemini (default) -> Anthropic -> OpenAI.
  */
 export function resolveProviderConfig(): ProviderConfig {
+  if (process.env.OPENAI_API_KEY?.trim()) {
+    return {
+      provider: "openai",
+      model: process.env.SYMPOSIUM_AI_MODEL?.trim() || "gpt-5.4",
+      apiKey: process.env.OPENAI_API_KEY.trim(),
+    };
+  }
   if (process.env.GEMINI_API_KEY?.trim()) {
     return {
       provider: "gemini",
@@ -38,16 +45,9 @@ export function resolveProviderConfig(): ProviderConfig {
       apiKey: process.env.ANTHROPIC_API_KEY.trim(),
     };
   }
-  if (process.env.OPENAI_API_KEY?.trim()) {
-    return {
-      provider: "openai",
-      model: process.env.SYMPOSIUM_AI_MODEL?.trim() || "gpt-4.1-mini",
-      apiKey: process.env.OPENAI_API_KEY.trim(),
-    };
-  }
   return {
     provider: "none",
-    model: process.env.SYMPOSIUM_AI_MODEL?.trim() || "gemini-2.5-flash",
+    model: process.env.SYMPOSIUM_AI_MODEL?.trim() || "gpt-5.4",
     apiKey: "",
   };
 }
@@ -174,25 +174,36 @@ export async function callIsolatedAiProvider(
   }
 
   if (cfg.provider === "openai") {
+    const isReasoningSeries = /^(gpt-5|o1|o3|o4)/.test(cfg.model);
+    const payload: Record<string, unknown> = {
+      model: cfg.model,
+      response_format: { type: "json_object" },
+      messages: [
+        { role: "system", content: SYMPOSIUM_SYSTEM_PROMPT },
+        ...prepared.map((m) => ({ role: m.role, content: m.content })),
+      ],
+    };
+
+    if (isReasoningSeries) {
+      payload.max_completion_tokens = 6000;
+      payload.reasoning_effort = "low";
+    } else {
+      payload.max_tokens = 4096;
+      payload.temperature = 0.75;
+    }
+
     const res = await fetch("https://api.openai.com/v1/chat/completions", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
         Authorization: `Bearer ${cfg.apiKey}`,
       },
-      body: JSON.stringify({
-        model: cfg.model,
-        max_tokens: 4096,
-        temperature: 0.75,
-        response_format: { type: "json_object" },
-        messages: [
-          { role: "system", content: SYMPOSIUM_SYSTEM_PROMPT },
-          ...prepared.map((m) => ({ role: m.role, content: m.content })),
-        ],
-      }),
+      body: JSON.stringify(payload),
     });
 
     if (!res.ok) {
+      const errBody = await res.text().catch(() => "");
+      console.error("[openai-error]", res.status, errBody.slice(0, 300));
       throw new Error(`OpenAI API request failed (${res.status}).`);
     }
 
@@ -203,7 +214,7 @@ export async function callIsolatedAiProvider(
     return {
       rawText: data.choices?.[0]?.message?.content || "",
       inputTokens: data.usage?.prompt_tokens || 2000,
-      outputTokens: data.usage?.completion_tokens || 1500,
+      outputTokens: data.usage?.completion_tokens || 1800,
       model: cfg.model,
     };
   }

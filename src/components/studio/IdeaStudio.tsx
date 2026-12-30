@@ -446,7 +446,8 @@ export const IdeaStudio: React.FC<IdeaStudioProps> = ({ onIdeaPublished }) => {
             <AlertTriangle className="w-4 h-4 shrink-0" />
             <span>
               <strong>AI token not activated on server yet.</strong> Add{" "}
-              <code className="px-1.5 py-0.5 rounded bg-black/30">GEMINI_API_KEY</code> to{" "}
+              <code className="px-1.5 py-0.5 rounded bg-black/30">OPENAI_API_KEY</code> (or{" "}
+              <code className="px-1.5 py-0.5 rounded bg-black/30">GEMINI_API_KEY</code>) to{" "}
               <code className="px-1.5 py-0.5 rounded bg-black/30">.env.local</code> or Vercel
               Environment Variables to enable live co-creation—or load an interactive showcase draft right now.
             </span>

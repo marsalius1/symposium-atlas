@@ -8,13 +8,15 @@ import type { BudgetStatus, SymposiumIdea, VisualSpec } from "../../src/types/id
  * so our server-side ledger NEVER undercounts actual provider spend.
  */
 const MODEL_PRICING_PER_1M: Record<string, { input: number; output: number }> = {
+  "gpt-5.4": { input: 2.75, output: 16.50 },
+  "gpt-5.4-mini": { input: 0.85, output: 5.00 },
+  "gpt-5.2": { input: 2.75, output: 16.50 },
+  "gpt-4.1": { input: 2.20, output: 8.80 },
+  "gpt-4.1-mini": { input: 0.45, output: 1.80 },
   "gemini-2.5-flash": { input: 0.35, output: 2.75 },
   "gemini-2.5-flash-lite": { input: 0.15, output: 0.60 },
   "gemini-2.5-pro": { input: 1.50, output: 11.00 },
-  "gemini-2.0-flash": { input: 0.15, output: 0.50 },
   "claude-sonnet-4-5": { input: 3.30, output: 16.50 },
-  "gpt-4.1-mini": { input: 0.45, output: 1.80 },
-  "gpt-4.1": { input: 2.20, output: 8.80 },
 };
 
 const LEDGER_TMP_PATH = "/tmp/symposium_budget_ledger_v1.json";
@@ -71,8 +73,8 @@ export function estimateTurnCostUsd(model: string, inputTokens: number, outputTo
 }
 
 export function getWorstCaseReserveUsd(model: string): number {
-  // Worst case per single turn: 12k input tokens + 4,096 output tokens
-  return estimateTurnCostUsd(model, 12_000, 4_096);
+  // Worst case per single turn: 12k input tokens + 6,000 output tokens
+  return estimateTurnCostUsd(model, 12_000, 6_000);
 }
 
 function hasUpstash(): boolean {
