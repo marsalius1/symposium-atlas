@@ -1,0 +1,138 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #0c0b1a;
+    color: #f8fafc;
+    overflow-x: hidden;
+  }
+}
+
+/* Atmospheric background canvas */
+.symposium-bg {
+  background:
+    radial-gradient(ellipse 75% 55% at 15% 10%, rgba(124, 58, 237, 0.16), transparent 60%),
+    radial-gradient(ellipse 65% 55% at 88% 15%, rgba(68, 207, 203, 0.13), transparent 55%),
+    radial-gradient(ellipse 70% 50% at 50% 95%, rgba(233, 161, 107, 0.11), transparent 60%),
+    linear-gradient(155deg, #0c0b1a 0%, #151430 48%, #0f243d 100%);
+}
+
+/* Subtle glass card */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(14px);
+}
+
+.glass-panel-strong {
+  background: rgba(15, 16, 36, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  backdrop-filter: blur(20px);
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+/* Custom slider styling for interactive simulations */
+input[type="range"].symposium-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.14);
+  outline: none;
+}
+
+input[type="range"].symposium-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #44cfcb;
+  border: 2px solid #0c0b1a;
+  box-shadow: 0 0 12px rgba(68, 207, 203, 0.55);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+input[type="range"].symposium-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.16);
+}
+
+/* Shared SVG keyframe animations used across visualizations */
+@keyframes sym-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sym-pulse-soft {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes sym-dash-flow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+@keyframes sym-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-sym-spin {
+  animation: sym-spin-slow 18s linear infinite;
+}
+
+.animate-sym-pulse {
+  animation: sym-pulse-soft 3.4s ease-in-out infinite;
+}
+
+.animate-sym-dash {
+  animation: sym-dash-flow 1.6s linear infinite;
+}
+
+.animate-sym-float {
+  animation: sym-float 4.2s ease-in-out infinite;
+}
