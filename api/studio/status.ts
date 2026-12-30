@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { resolveProviderConfig } from "../_lib/aiProvider";
-import { buildBudgetStatus } from "../_lib/security";
+import { resolveProviderConfig } from "../_lib/aiProvider.js";
+import { buildBudgetStatus } from "../_lib/security.js";
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== "GET") {

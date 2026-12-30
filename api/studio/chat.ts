@@ -1,11 +1,11 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import type { SymposiumIdea } from "../../src/types/idea";
+import type { SymposiumIdea } from "../../src/types/idea.js";
 import {
   callIsolatedAiProvider,
   extractJsonResponse,
   resolveProviderConfig,
   type ChatTurnInput,
-} from "../_lib/aiProvider";
+} from "../_lib/aiProvider.js";
 import {
   buildBudgetStatus,
   checkRateLimit,
@@ -16,7 +16,7 @@ import {
   sanitizeIdeaDraft,
   verifyOptionalAccessCode,
   verifyOrigin,
-} from "../_lib/security";
+} from "../_lib/security.js";
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   res.setHeader("Cache-Control", "no-store");

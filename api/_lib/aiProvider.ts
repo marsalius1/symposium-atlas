@@ -1,5 +1,5 @@
-import type { BudgetStatus, SymposiumIdea } from "../../src/types/idea";
-import { SYMPOSIUM_SYSTEM_PROMPT } from "./systemPrompt";
+import type { BudgetStatus, SymposiumIdea } from "../../src/types/idea.js";
+import { SYMPOSIUM_SYSTEM_PROMPT } from "./systemPrompt.js";
 
 export interface ProviderConfig {
   provider: BudgetStatus["provider"];

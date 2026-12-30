@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import type { SymposiumIdea } from "../../src/types/idea";
-import { sanitizeIdeaDraft, verifyOrigin } from "../_lib/security";
+import type { SymposiumIdea } from "../../src/types/idea.js";
+import { sanitizeIdeaDraft, verifyOrigin } from "../_lib/security.js";
 
 const IDEAS_KEY = "symposium:community_ideas_v2";
 const memoryIdeas: SymposiumIdea[] = [];

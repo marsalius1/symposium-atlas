@@ -1,7 +1,7 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
 import type { IncomingMessage } from "node:http";
-import type { BudgetStatus, SymposiumIdea, VisualSpec } from "../../src/types/idea";
+import type { BudgetStatus, SymposiumIdea, VisualSpec } from "../../src/types/idea.js";
 
 /**
  * Pricing table (USD per 1M tokens) — deliberately conservative (slightly rounded UP)
