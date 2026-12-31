@@ -43,7 +43,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (cfg.provider === "none") {
     res.status(503).json({
       error:
-        "AI Studio token is not activated on the server yet. Set GEMINI_API_KEY in server environment variables.",
+        "AI Studio token is not activated on the server yet. Add OPENAI_API_KEY (or GEMINI_API_KEY) in Vercel Environment Variables.",
     });
     return;
   }
