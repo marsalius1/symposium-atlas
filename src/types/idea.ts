@@ -41,6 +41,11 @@ export interface VisualSpec {
   description: string;
   /** Whether the user can interact directly with controls inside this visual */
   interactive?: boolean;
+  /** Optional custom labels for the HookStage animation pause/resume button */
+  pauseLabel?: string;
+  resumeLabel?: string;
+  /** Optional explicit footer hint displayed beneath the HookStage visual */
+  footerHint?: string;
 }
 
 export interface KeyPoint {
@@ -75,6 +80,18 @@ export interface ResponseItem {
   highlightedQuote?: string;
 }
 
+export interface PredictionOption {
+  id: string;
+  label: string;
+  isCorrect: boolean;
+  feedback: string;
+}
+
+export interface HookPrediction {
+  question: string;
+  options: PredictionOption[];
+}
+
 export interface SymposiumIdea {
   id: string;
   slug: string;
@@ -87,12 +104,13 @@ export interface SymposiumIdea {
   discipline: string;
   accentColor: string;
   secondaryColor: string;
-  badge?: "Featured" | "New Heuristic" | "Classic" | "AI Co-Created" | "Community";
+  badge?: "Featured" | "New Heuristic" | "New Original" | "Curated" | "Classic" | "AI Co-Created" | "Community";
   readMinutes: number;
   hook: {
     headline: string;
     quote: string;
     promptHint?: string;
+    prediction?: HookPrediction;
     visual: VisualSpec;
   };
   main: {
@@ -108,6 +126,8 @@ export interface SymposiumIdea {
       rule: string;
       whenToUse: string[];
     };
+    limitations?: string[];
+    sparks?: string[];
   };
   responses: ResponseItem[];
   isUserCreated?: boolean;

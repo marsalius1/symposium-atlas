@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import {
   AlertTriangle,
   CheckCircle2,
@@ -12,6 +12,7 @@ import {
   ShieldCheck,
   Sparkles,
   Wand2,
+  X,
 } from "lucide-react";
 import type { BudgetStatus, StudioMessage, SymposiumIdea } from "../../types/idea";
 import { fetchStudioStatus, sendStudioTurn } from "../../services/aiStudioClient";
@@ -277,10 +278,13 @@ function loadSavedWorkspace(): { messages: StudioMessage[]; draft: SymposiumIdea
 
 export const IdeaStudio: React.FC<IdeaStudioProps> = ({ onIdeaPublished }) => {
   const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
   const initialSaved = useRef(loadSavedWorkspace());
   const [status, setStatus] = useState<BudgetStatus | null>(null);
   const [messages, setMessages] = useState<StudioMessage[]>(initialSaved.current.messages);
   const [input, setInput] = useState("");
+  const [sparkOrigin, setSparkOrigin] = useState<{ spark: string; from?: string } | null>(null);
+  const [pendingSparkConflict, setPendingSparkConflict] = useState<{ spark: string; from?: string } | null>(null);
   const [draft, setDraft] = useState<SymposiumIdea | null>(initialSaved.current.draft);
   const [previewTab, setPreviewTab] = useState<"hook" | "main" | "full" | "edit">("hook");
   const [mobilePane, setMobilePane] = useState<"chat" | "preview">("chat");
@@ -290,6 +294,44 @@ export const IdeaStudio: React.FC<IdeaStudioProps> = ({ onIdeaPublished }) => {
   const [publishSuccess, setPublishSuccess] = useState<string>("");
   const [accessCode, setAccessCode] = useState("");
   const chatEndRef = useRef<HTMLDivElement | null>(null);
+
+  const buildSparkPrompt = (spark: string, fromTitle?: string) =>
+    `Let's build an interactive visual essay exploring this open question${
+      fromTitle ? ` (sparked by "${fromTitle}")` : ""
+    }: "${spark}" — start with a sharp counterintuitive hook and an interactive visual where the reader discovers the twist firsthand.`;
+
+  // Consume incoming ?spark=...&from=... handoff WITHOUT silently contaminating an existing saved draft/chat!
+  useEffect(() => {
+    const incomingSpark = searchParams.get("spark")?.trim();
+    if (!incomingSpark) return;
+    const fromTitle = searchParams.get("from")?.trim() || undefined;
+    const hasExistingWork = Boolean(draft) || messages.length > 1;
+    if (hasExistingWork) {
+      setPendingSparkConflict({ spark: incomingSpark, from: fromTitle });
+    } else {
+      setSparkOrigin({ spark: incomingSpark, from: fromTitle });
+      setInput(buildSparkPrompt(incomingSpark, fromTitle));
+    }
+    setMobilePane("chat");
+    setSearchParams({}, { replace: true });
+  }, [searchParams, setSearchParams, draft, messages.length]);
+
+  const handleStartFreshWithSpark = () => {
+    if (!pendingSparkConflict) return;
+    const { spark, from } = pendingSparkConflict;
+    setDraft(null);
+    setMessages([WELCOME_MESSAGE]);
+    setErrorMsg("");
+    setPreviewTab("hook");
+    setSparkOrigin({ spark, from });
+    setInput(buildSparkPrompt(spark, from));
+    setPendingSparkConflict(null);
+    try {
+      localStorage.removeItem(STUDIO_STORAGE_KEY);
+    } catch {
+      // Ignore
+    }
+  };
 
   useEffect(() => {
     fetchStudioStatus().then(setStatus);
@@ -311,6 +353,9 @@ export const IdeaStudio: React.FC<IdeaStudioProps> = ({ onIdeaPublished }) => {
   const handleResetWorkspace = () => {
     setDraft(null);
     setMessages([WELCOME_MESSAGE]);
+    setInput("");
+    setSparkOrigin(null);
+    setPendingSparkConflict(null);
     setErrorMsg("");
     setPreviewTab("hook");
     try {
@@ -325,6 +370,8 @@ export const IdeaStudio: React.FC<IdeaStudioProps> = ({ onIdeaPublished }) => {
     if (!content || isSending) return;
 
     setErrorMsg("");
+    setSparkOrigin(null);
+    setPendingSparkConflict(null);
     const userMsg: StudioMessage = {
       id: `u-${Date.now()}`,
       role: "user",
@@ -375,6 +422,8 @@ export const IdeaStudio: React.FC<IdeaStudioProps> = ({ onIdeaPublished }) => {
   const handleLoadSample = () => {
     const sample = buildShowcaseDraft();
     setDraft(sample);
+    setSparkOrigin(null);
+    setPendingSparkConflict(null);
     setPreviewTab("hook");
     setMobilePane("preview");
     setErrorMsg("");
@@ -652,6 +701,57 @@ export const IdeaStudio: React.FC<IdeaStudioProps> = ({ onIdeaPublished }) => {
             }}
             className="p-3 border-t border-white/10 bg-symposium-obsidian/65 space-y-2"
           >
+            {pendingSparkConflict && (
+              <div className="rounded-lg px-3 py-2.5 bg-symposium-amber/15 border border-symposium-amber/40 space-y-2 text-[11px]">
+                <div>
+                  <span className="font-mono text-[9.5px] uppercase tracking-wider text-symposium-amber block">
+                    New Spark{pendingSparkConflict.from ? ` from "${pendingSparkConflict.from}"` : ""}
+                  </span>
+                  <p className="text-white/90 mt-0.5 leading-snug">
+                    &ldquo;{pendingSparkConflict.spark}&rdquo;
+                  </p>
+                  <p className="text-white/65 text-[10px] mt-1">
+                    You already have an open workspace{draft ? ` ("${draft.title}")` : ""}. Start fresh so this spark doesn&apos;t mix with your previous essay?
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  <button
+                    type="button"
+                    onClick={handleStartFreshWithSpark}
+                    className="px-2.5 py-1 rounded-full font-mono text-[10px] font-semibold bg-symposium-amber text-symposium-obsidian hover:brightness-110"
+                  >
+                    Start Fresh &amp; Load Spark
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setPendingSparkConflict(null)}
+                    className="px-2.5 py-1 rounded-full font-mono text-[10px] bg-white/10 hover:bg-white/15 text-white/80"
+                  >
+                    Keep Current Draft
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {sparkOrigin && !pendingSparkConflict && (
+              <div className="rounded-lg px-3 py-2 bg-symposium-violet/15 border border-symposium-violet/35 flex items-start justify-between gap-2 text-[11px]">
+                <div className="min-w-0">
+                  <span className="font-mono text-[9.5px] uppercase tracking-wider text-symposium-violet block">
+                    Sparked{sparkOrigin.from ? ` from "${sparkOrigin.from}"` : ""}
+                  </span>
+                  <span className="text-white/90 line-clamp-2">{sparkOrigin.spark}</span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setSparkOrigin(null)}
+                  className="text-white/50 hover:text-white shrink-0 p-0.5"
+                  aria-label="Dismiss spark banner"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            )}
+
             {draft && status?.configured && !isSending && (
               <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
                 {REFINEMENT_CHIPS.map((chip) => (

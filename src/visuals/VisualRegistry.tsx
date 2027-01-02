@@ -50,15 +50,65 @@ import {
   StoppingPlannerVisual,
   StoppingStrategyCurve,
 } from "./heuristics/OptimalStoppingVisuals";
+import {
+  OvationCatalystLab,
+  OvationFragilityChart,
+  OvationHookVisual,
+  OvationInteractiveLab,
+  OvationStaircaseChart,
+  OvationVisibilityLab,
+} from "./heuristics/ThresholdOvationVisuals";
+import {
+  ConfidenceVsDetectionLab,
+  MibVsTroxlerLab,
+  MotionBlindnessHookVisual,
+  MotionBlindnessLab,
+  PredictiveSuppressionDiagram,
+  ThreeBrainEditsVisual,
+} from "./heuristics/MotionBlindnessVisuals";
+import {
+  SimpsonBerkeleyVisual,
+  SimpsonCaseMixLab,
+  SimpsonCausalDagLab,
+  SimpsonHookVisual,
+  SimpsonRealWorldAudit,
+  SimpsonSlopeLab,
+} from "./heuristics/SimpsonsParadoxVisuals";
+import {
+  InspectionDomainsLab,
+  InspectionHookVisual,
+  InspectionReliabilityVisual,
+  InspectionRemainingWaitLab,
+  InspectionTimelineLab,
+  InspectionVarianceCurve,
+} from "./heuristics/InspectionParadoxVisuals";
+import {
+  BrowserFreeFactsLab,
+  GoodQuestionGame,
+  ShannonEntropyArchLab,
+  ThirtyThreeBitsHookVisual,
+  WeldBirthdayCalendarLab,
+  YourCrowdLab,
+} from "./heuristics/ThirtyThreeBitsVisuals";
+import {
+  FairControlGroupLab,
+  GaltonHeightsLab,
+  SameLandingsSwapLab,
+  ShoutingHookVisual,
+  SkillAndLuckLab,
+  SpeedCameraTownLab,
+} from "./heuristics/ShoutingLessonVisuals";
 
 export interface VisualDisplayContextValue {
   compact: boolean;
   isVisible: boolean;
+  paused: boolean;
 }
 
 const VisualDisplayContext = createContext<VisualDisplayContextValue>({
   compact: false,
   isVisible: true,
+  paused: false,
 });
 
 export function useVisualDisplay(): VisualDisplayContextValue {
@@ -107,22 +157,88 @@ const BUILTIN_MAP: Record<string, React.ComponentType> = {
   "stopping-math-chart": StoppingStrategyCurve,
   "stopping-euler-curve": StoppingEulerCurveVisual,
   "stopping-planner": StoppingPlannerVisual,
+
+  // New Original Essay 5: Simpson's Paradox
+  "simpson-hook": SimpsonHookVisual,
+  "simpson-lab": SimpsonCaseMixLab,
+  "simpson-slope": SimpsonSlopeLab,
+  "simpson-berkeley": SimpsonBerkeleyVisual,
+  "simpson-causal": SimpsonCausalDagLab,
+  "simpson-audit": SimpsonRealWorldAudit,
+
+  // New Original Essay 6: The Inspection Paradox
+  "inspection-hook": InspectionHookVisual,
+  "inspection-lab": InspectionTimelineLab,
+  "inspection-domains": InspectionDomainsLab,
+  "inspection-curve": InspectionVarianceCurve,
+  "inspection-remaining": InspectionRemainingWaitLab,
+  "inspection-reliability": InspectionReliabilityVisual,
+
+  // Synthesized Essay 7: The Second Person to Stand (Granovetter Thresholds)
+  "ovation-hook": OvationHookVisual,
+  "ovation-lab": OvationInteractiveLab,
+  "ovation-staircase": OvationStaircaseChart,
+  "ovation-fragility": OvationFragilityChart,
+  "ovation-visibility": OvationVisibilityLab,
+  "ovation-catalyst": OvationCatalystLab,
+
+  // Synthesized Essay 8: Where Did the Third Star Go? (Motion-Induced Blindness)
+  "mib-hook": MotionBlindnessHookVisual,
+  "mib-lab": MotionBlindnessLab,
+  "mib-suppression": PredictiveSuppressionDiagram,
+  "mib-edits": ThreeBrainEditsVisual,
+  "mib-troxler": MibVsTroxlerLab,
+  "mib-confidence": ConfidenceVsDetectionLab,
+
+  // Synthesized Essay 9 (from Claude Symposium): 33 Bits (Information Theory & Privacy)
+  "bits-hook": ThirtyThreeBitsHookVisual,
+  "bits-crowd": YourCrowdLab,
+  "bits-browser": BrowserFreeFactsLab,
+  "bits-question": GoodQuestionGame,
+  "bits-birthdays": WeldBirthdayCalendarLab,
+  "bits-arch": ShannonEntropyArchLab,
+
+  // Synthesized Essay 10 (from Claude Symposium): The Shouting Lesson (Regression to the Mean)
+  "coach-hook": ShoutingHookVisual,
+  "coach-swap": SameLandingsSwapLab,
+  "coach-luck": SkillAndLuckLab,
+  "coach-cameras": SpeedCameraTownLab,
+  "coach-galton": GaltonHeightsLab,
+  "coach-control": FairControlGroupLab,
 };
+
+// Built-in Hook visuals that genuinely freeze their timers/rAF loops via useVisualDisplay()
+const PAUSABLE_BUILTINS = new Set<string>([
+  "ergodicity-hook",
+  "braess-hook",
+  "schelling-hook",
+  "simpson-hook",
+  "inspection-hook",
+  "ovation-hook",
+  "mib-hook",
+  "bits-hook",
+  "coach-hook",
+]);
+
+export function isPausableVisual(spec: VisualSpec): boolean {
+  return spec.kind === "builtin" && Boolean(spec.visualId && PAUSABLE_BUILTINS.has(spec.visualId));
+}
 
 export const IdeaVisual: React.FC<{
   spec: VisualSpec;
   className?: string;
   compact?: boolean;
-}> = ({ spec, className = "", compact = false }) => {
+  paused?: boolean;
+}> = ({ spec, className = "", compact = false, paused = false }) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const [isVisible, setIsVisible] = useState<boolean>(true);
+  const [measuredVisible, setMeasuredVisible] = useState<boolean>(true);
 
   useEffect(() => {
     const node = containerRef.current;
     if (!node || typeof IntersectionObserver === "undefined") return;
     const observer = new IntersectionObserver(
       (entries) => {
-        setIsVisible(entries[0]?.isIntersecting ?? true);
+        setMeasuredVisible(entries[0]?.isIntersecting ?? true);
       },
       { threshold: 0.05 }
     );
@@ -141,7 +257,9 @@ export const IdeaVisual: React.FC<{
   }
 
   return (
-    <VisualDisplayContext.Provider value={{ compact, isVisible }}>
+    <VisualDisplayContext.Provider
+      value={{ compact, isVisible: measuredVisible && !paused, paused }}
+    >
       <div ref={containerRef} className={`w-full h-full ${className}`}>
         {content}
       </div>

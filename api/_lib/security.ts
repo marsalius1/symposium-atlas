@@ -410,6 +410,22 @@ export function sanitizeIdeaDraft(raw: unknown): SymposiumIdea | null {
       headline: String(obj.hook.headline).slice(0, 320),
       quote: String(obj.hook.quote || "A new perspective worth exploring.").slice(0, 280),
       promptHint: obj.hook.promptHint ? String(obj.hook.promptHint).slice(0, 120) : undefined,
+      prediction:
+        obj.hook.prediction &&
+        typeof obj.hook.prediction === "object" &&
+        obj.hook.prediction.question &&
+        Array.isArray(obj.hook.prediction.options) &&
+        obj.hook.prediction.options.length >= 2
+          ? {
+              question: String(obj.hook.prediction.question).slice(0, 180),
+              options: obj.hook.prediction.options.slice(0, 3).map((opt, idx) => ({
+                id: `opt-${idx + 1}`,
+                label: String(opt?.label || `Option ${idx + 1}`).slice(0, 80),
+                isCorrect: Boolean(opt?.isCorrect),
+                feedback: String(opt?.feedback || "").slice(0, 240),
+              })),
+            }
+          : undefined,
       visual: sanitizeVisual(obj.hook.visual, `Hero visualization for ${title}`),
     },
     main: {
@@ -444,6 +460,12 @@ export function sanitizeIdeaDraft(raw: unknown): SymposiumIdea | null {
               ? obj.full.practicalHeuristic.whenToUse.slice(0, 4).map((s) => String(s).slice(0, 140))
               : [],
           }
+        : undefined,
+      limitations: Array.isArray(obj.full?.limitations)
+        ? obj.full.limitations.slice(0, 4).map((s) => String(s).slice(0, 220)).filter(Boolean)
+        : undefined,
+      sparks: Array.isArray(obj.full?.sparks)
+        ? obj.full.sparks.slice(0, 4).map((s) => String(s).slice(0, 180)).filter(Boolean)
         : undefined,
       references: Array.isArray(obj.full?.references)
         ? obj.full.references.slice(0, 6).map((r) => ({

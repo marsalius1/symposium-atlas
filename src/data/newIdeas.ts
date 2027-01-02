@@ -21,6 +21,26 @@ export const newIdeas: SymposiumIdea[] = [
       quote:
         "Expected value averages across parallel universes you will never inhabit. You only get to live inside one timeline.",
       promptHint: "Slide the Kelly bet fraction yourself to watch ruin flip into exponential wealth",
+      prediction: {
+        question:
+          "Heads +50%, Tails −40% on your whole bankroll (+5% expected return per flip). After 100 flips, what happens to a typical player?",
+        options: [
+          {
+            id: "erg-rich",
+            label: "Grows dramatically (+5% compounded 100 times)",
+            isCorrect: false,
+            feedback:
+              "That's the group average across parallel universes—driven by 1-in-25,000 lucky streaks. For one player, 1 Head + 1 Tail shrinks $100 to $90 (−10%)!",
+          },
+          {
+            id: "erg-broke",
+            label: "Shrinks toward pennies ($0.52 median!)",
+            isCorrect: true,
+            feedback:
+              "Exactly right! Multiplicative losses hurt harder than gains help (1.5 × 0.6 = 0.90), so going all-in guarantees decay unless you size your bet down to ~25% Kelly.",
+          },
+        ],
+      },
       visual: {
         kind: "builtin",
         visualId: "ergodicity-hook",
@@ -128,6 +148,11 @@ export const newIdeas: SymposiumIdea[] = [
           "Deciding whether to buy catastrophic insurance (health, liability, backups)",
         ],
       },
+      limitations: [
+        "Kelly sizing assumes you know the true win probabilities and payoffs—overestimating your edge leads directly to over-betting, which is why practitioners default to Half-Kelly.",
+        "If risks are small, additive, and insured (e.g., diversified portfolio of tiny independent bets), ensemble expected value and time average nearly coincide.",
+        "Pure growth-rate optimization ignores interim emotional or liquidity constraints—a 50% drawdown can still force liquidation before long-run compounding arrives.",
+      ],
       references: [
         {
           text: "Peters, O. (2019). The ergodicity problem in economics. Nature Physics, 15, 1216–1221.",
@@ -174,6 +199,26 @@ export const newIdeas: SymposiumIdea[] = [
       quote:
         "Extreme collective patterns do not require extreme individual motives. Small local nudges cascade into macro-level phase transitions.",
       promptHint: "Hover any tile and compare 25% vs 35% preference on the exact same mixed city",
+      prediction: {
+        question:
+          "Everyone happily lives in a diverse neighborhood as long as at least 35% of neighbors match them (accepting 65% different!). Where does the city settle?",
+        options: [
+          {
+            id: "sch-mixed",
+            label: "Mostly mixed (~50–55% same-group)",
+            isCorrect: false,
+            feedback:
+              "Because 35% sits just past Schelling's 33% tipping cliff, each resident who moves tips their old neighbors below 35%, cascading all the way to ~80% enclaves!",
+          },
+          {
+            id: "sch-seg",
+            label: "Heavily segregated (~80% same-group enclaves!)",
+            isCorrect: true,
+            feedback:
+              "Yes! Mild individual comfort-seeking cascades nonlinearly into extreme macro-level sorting once it crosses the ~33% phase transition.",
+          },
+        ],
+      },
       visual: {
         kind: "builtin",
         visualId: "schelling-hook",
@@ -263,6 +308,11 @@ export const newIdeas: SymposiumIdea[] = [
           "Analyzing social polarization without demonizing the people inside it",
         ],
       },
+      limitations: [
+        "Schelling's checkerboard omits structural forces like housing costs, zoning laws, and historical policy—mild preferences can amplify segregation, not excuse systemic barriers.",
+        "High moving friction (leases, mortgages, school ties) slows or dampens cascades compared to frictionless checkerboard jumps.",
+        "As the Deep Dive lab shows, adding even a mild taste for diversity breaks the sorting spiral completely.",
+      ],
       references: [
         {
           text: "Schelling, T. C. (1971). Dynamic Models of Segregation. Journal of Mathematical Sociology.",
@@ -305,6 +355,26 @@ export const newIdeas: SymposiumIdea[] = [
       quote:
         "When every player optimizes greedily for themselves, giving the system more capacity can destroy the equilibrium.",
       promptHint: "Trigger the selfish defection cascade from 40m temptation to 80m Nash gridlock",
+      prediction: {
+        question:
+          "4,000 commuters currently take 65 minutes each. You open a brand-new 0-minute shortcut bridge connecting the two routes. What happens to everyone's commute?",
+        options: [
+          {
+            id: "br-faster",
+            label: "Gets faster (below 65 min)",
+            isCorrect: false,
+            feedback:
+              "Only for the very first defectors (40 min)! Once everyone greedily switches to the shortcut, both narrow feeder roads jam up—trapping ALL 4,000 drivers at 80 minutes!",
+          },
+          {
+            id: "br-slower",
+            label: "Gets strictly SLOWER for everyone (80 min!)",
+            isCorrect: true,
+            feedback:
+              "Right! Every driver switches because the shortcut saves time individually, landing the whole city in an 80-minute Nash trap where switching back alone costs 85 minutes.",
+          },
+        ],
+      },
       visual: {
         kind: "builtin",
         visualId: "braess-hook",
@@ -415,6 +485,11 @@ export const newIdeas: SymposiumIdea[] = [
           "Diagnosing why adding headcount or meetings slowed delivery",
         ],
       },
+      limitations: [
+        "Braess's Paradox only strikes inside a specific congestion band—at very low traffic or extreme saturation, adding a shortcut genuinely helps.",
+        "It requires uncoordinated selfish routing; if a central dispatcher or congestion toll prices the bottleneck, the new bridge never makes anyone worse off.",
+        "Not every piece of friction is helpful—only remove or add friction where selfish users dump load onto a shared narrow bottleneck.",
+      ],
       references: [
         {
           text: "Braess, D. (1968). Über ein Paradoxon aus der Verkehrsplanung. Unternehmensforschung.",
@@ -457,6 +532,26 @@ export const newIdeas: SymposiumIdea[] = [
       quote:
         "Look too briefly and you settle blind; look too long and the best choice slips into the past. The magic ratio is 1/e—and for real life, there's an even better formula.",
       promptHint: "Play the blind mystery-scale apartment tour—then beat the 37% and √N bots",
+      prediction: {
+        question:
+          "You're touring 100 apartments in order (no going back!) and want a great top-10 place—not #1-or-bust. Should you skip the first 37% to calibrate?",
+        options: [
+          {
+            id: "opt-37",
+            label: "Yes — 37% is always mathematically optimal",
+            isCorrect: false,
+            feedback:
+              "37% only maximizes catching exact #1—and carries a brutal 37% risk of getting stuck with the leftover last option! Skipping ~√N (10 apartments) wins a Top-10 pick ~70% of the time.",
+          },
+          {
+            id: "opt-sqrt",
+            label: "No — skip far fewer (~√N = 10) to avoid getting stuck",
+            isCorrect: true,
+            feedback:
+              "Spot on! Unless #2 is literally worthless, √N calibration slashes leftover risk from 37% down to ~12% while landing a top-tier choice.",
+          },
+        ],
+      },
       visual: {
         kind: "builtin",
         visualId: "stopping-hook",
@@ -553,6 +648,11 @@ export const newIdeas: SymposiumIdea[] = [
           "Deciding when to stop researching a major purchase and pull the trigger",
         ],
       },
+      limitations: [
+        "If you already know real market benchmarks (Zillow comps, published salary bands), skip blind calibration and use a declining threshold rule instead.",
+        "Real searches often allow limited recall (calling back a prior candidate or landlord), which changes the optimal stopping point.",
+        "Search itself costs time and energy—factoring in search cost makes stopping even earlier optimal.",
+      ],
       references: [
         {
           text: "Ferguson, T. S. (1989). Who Solved the Secretary Problem? Statistical Science.",

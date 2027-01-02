@@ -2,7 +2,12 @@ import { useEffect, useState } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 import type { ResponseItem, SymposiumIdea } from "./types/idea";
 import { curatedIdeas } from "./data";
-import { addLocalResponse, loadAllIdeas } from "./services/ideaStore";
+import {
+  addLocalResponse,
+  getBookmarkedIds,
+  loadAllIdeas,
+  toggleBookmarkId,
+} from "./services/ideaStore";
 import { AppShell } from "./components/layout/AppShell";
 import { IdeaExperience } from "./components/viewer/IdeaExperience";
 import { AtlasPage } from "./pages/AtlasPage";
@@ -10,6 +15,7 @@ import { IdeaStudio } from "./components/studio/IdeaStudio";
 
 export function App() {
   const [ideas, setIdeas] = useState<SymposiumIdea[]>(curatedIdeas);
+  const [bookmarkedIds, setBookmarkedIds] = useState<string[]>(() => getBookmarkedIds());
 
   useEffect(() => {
     let active = true;
@@ -36,22 +42,45 @@ export function App() {
     );
   };
 
+  const handleToggleBookmark = (ideaId: string) => {
+    setBookmarkedIds(toggleBookmarkId(ideaId));
+  };
+
   return (
     <AppShell ideaCount={ideas.length}>
       <Routes>
         <Route
           path="/"
           element={
-            <IdeaExperience ideas={ideas} onAddResponse={handleAddResponse} />
+            <IdeaExperience
+              ideas={ideas}
+              onAddResponse={handleAddResponse}
+              bookmarkedIds={bookmarkedIds}
+              onToggleBookmark={handleToggleBookmark}
+            />
           }
         />
         <Route
           path="/idea/:slug"
           element={
-            <IdeaExperience ideas={ideas} onAddResponse={handleAddResponse} />
+            <IdeaExperience
+              ideas={ideas}
+              onAddResponse={handleAddResponse}
+              bookmarkedIds={bookmarkedIds}
+              onToggleBookmark={handleToggleBookmark}
+            />
           }
         />
-        <Route path="/atlas" element={<AtlasPage ideas={ideas} />} />
+        <Route
+          path="/atlas"
+          element={
+            <AtlasPage
+              ideas={ideas}
+              bookmarkedIds={bookmarkedIds}
+              onToggleBookmark={handleToggleBookmark}
+            />
+          }
+        />
         <Route
           path="/studio"
           element={<IdeaStudio onIdeaPublished={handleIdeaPublished} />}

@@ -57,6 +57,9 @@ export const ResponsesDrawer: React.FC<ResponsesDrawerProps> = ({
             className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50"
           />
           <motion.aside
+            role="dialog"
+            aria-modal="true"
+            aria-label="Symposium Discussion"
             initial={{ x: "100%" }}
             animate={{ x: 0 }}
             exit={{ x: "100%" }}

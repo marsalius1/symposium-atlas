@@ -3,6 +3,20 @@ import type { ResponseItem, SymposiumIdea } from "../types/idea";
 
 const USER_IDEAS_KEY = "symposium_user_ideas_v2";
 const USER_RESPONSES_KEY = "symposium_user_responses_v2";
+const USER_BOOKMARKS_KEY = "symposium_bookmarks_v1";
+
+export function getBookmarkedIds(): string[] {
+  return safeParse<string[]>(localStorage.getItem(USER_BOOKMARKS_KEY), []);
+}
+
+export function toggleBookmarkId(ideaId: string): string[] {
+  const current = getBookmarkedIds();
+  const next = current.includes(ideaId)
+    ? current.filter((id) => id !== ideaId)
+    : [ideaId, ...current];
+  localStorage.setItem(USER_BOOKMARKS_KEY, JSON.stringify(next));
+  return next;
+}
 
 function safeParse<T>(raw: string | null, fallback: T): T {
   if (!raw) return fallback;

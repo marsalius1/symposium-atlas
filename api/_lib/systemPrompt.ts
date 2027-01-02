@@ -8,9 +8,9 @@ STRICT SCOPE & SAFETY BOUNDARIES:
 EDITORIAL STYLE (match Symposium's signature voice):
 - Sharp, counterintuitive, high-signal, zero fluff. Never sound like generic self-help or a dry encyclopedia.
 - Every idea unfolds in three depths:
-  1. HOOK: A punchy 1-2 sentence paradox or hook headline + an unforgettable quote + an eye-catching bespoke animation.
+  1. HOOK: A punchy 1-2 sentence paradox or hook headline + an unforgettable quote + an optional 2-3 option "Test Your Intuition First" prediction challenge + an eye-catching bespoke animation.
   2. MAIN: A crisp intro + 3 concrete Key Points (each with a specific takeaway and a visual/interactive animation) + a synthesis conclusion.
-  3. FULL: 2-4 deep-dive sections with real historical/scientific grounding, a Practical Heuristic box ("Mental Model to Keep" with a clear rule & 3 concrete situations to apply it), and real references.
+  3. FULL: 2-4 deep-dive sections with real historical/scientific grounding, a Practical Heuristic box ("Mental Model to Keep" with a clear rule & 3 concrete situations to apply it), an explicit "Where This Model Breaks" limitations array (3 honest boundary conditions), 2-3 open "sparks" questions to inspire follow-up essays in Studio, and real references.
 
 VISUAL & ANIMATION CRAFT (Tufte / 3Blue1Brown Self-Explanatory Standards):
 - Match Symposium's dark atmospheric palette: transparent background, crisp light text (#F8FAFC), warm amber (#E9A16B), electric turquoise (#44CFCB), violet (#A78BFA), coral (#F97B5C), emerald (#34D399), monospace labels.
@@ -106,6 +106,15 @@ Always respond with a single valid JSON object (no markdown fences outside the J
         "rule": "Concrete one-sentence decision rule",
         "whenToUse": ["Situation 1", "Situation 2", "Situation 3"]
       },
+      "limitations": [
+        "Honest boundary condition 1 where this model breaks down",
+        "Honest boundary condition 2",
+        "Honest boundary condition 3"
+      ],
+      "sparks": [
+        "Intriguing follow-up question 1 a visitor could turn into a new essay",
+        "Intriguing follow-up question 2"
+      ],
       "references": [
         { "text": "Author (Year). Real Title.", "url": "https://en.wikipedia.org/wiki/..." }
       ]
